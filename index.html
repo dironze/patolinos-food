@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patolinos Food — Restaurante Brasileiro Tradicional e Contemporâneo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#181c16',
+              olive: '#23291f',
+              cream: '#f4f0e8',
+              card: '#ffffff',
+              border: '#e5dfd3',
+              gold: '#d9b95b',
+              goldHover: '#c7a645',
+              goldText: '#8c6f24',
+              muted: '#5c6157'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f4f0e8;
+      color: #181c16;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Imagem Hero usando a fachada iluminada enviada (image_b52f04.jpg) */
+    .hero-facade {
+      background-color: #161a14;
+      background-image:
+        linear-gradient(180deg, rgba(16, 20, 14, 0.72) 0%, rgba(16, 20, 14, 0.38) 45%, rgba(16, 20, 14, 0.76) 100%),
+        linear-gradient(90deg, rgba(14, 18, 13, 0.84) 0%, rgba(14, 18, 13, 0.50) 55%, rgba(14, 18, 13, 0.22) 100%),
+        url('image_b52f04.jpg'),
+        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=85');
+      background-size: cover;
+      background-position: center 40%;
+    }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f4f0e8;
+      color: #181c16;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Imagem Hero idêntica à arquitetura noturna iluminada da referência */
+    .hero-facade {
+      background-color: #161a14;
+      background-image:
+        linear-gradient(180deg, rgba(16, 20, 14, 0.72) 0%, rgba(16, 20, 14, 0.42) 45%, rgba(16, 20, 14, 0.78) 100%),
+        linear-gradient(90deg, rgba(14, 18, 13, 0.84) 0%, rgba(14, 18, 13, 0.55) 55%, rgba(14, 18, 13, 0.25) 100%),
+        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=85');
+      background-size: cover;
+      background-position: center 35%;
+    }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f4f0e8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cfc7b6;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8c6f24;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.65; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .chat-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #d9b95b;
+      animation: pulse-ring 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-gold selection:text-brand-dark">
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO HERO + HEADER TRANSPARENTE SOBREPOSTO (IDÊNTICOS À IMAGEM)      -->
+  <!-- ===================================================================== -->
+  <div id="topo" class="hero-facade relative text-white">
+    <!-- Barra de Navegação Superior -->
+    <header class="w-full">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 h-20 sm:h-24 flex items-center justify-between">
+        <!-- Logo à esquerda -->
+        <a href="#topo" class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#fcfaf6] hover:text-brand-gold transition">
+          Patolinos Food
+        </a>
+
+        <!-- Links horizontais à direita -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-normal text-[#fcfaf6]/95">
+          <a href="#cardapio" class="hover:text-brand-gold transition">Cardápio</a>
+          <a href="#horarios" class="hover:text-brand-gold transition">Horários</a>
+          <a href="#pedidos" class="hover:text-brand-gold transition">Delivery e reservas</a>
+          <a href="#contato" class="hover:text-brand-gold transition">Contato</a>
+        </nav>
+
+        <!-- Botão menu mobile -->
+        <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menu Mobile Expansível -->
+      <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 backdrop-blur-md border-y border-white/10 px-6 py-4 space-y-2.5">
+        <a href="#cardapio" class="block py-1.5 text-sm text-[#fcfaf6] hover:text-brand-gold">Cardápio</a>
+        <a href="#horarios" class="block py-1.5 text-sm text-[#fcfaf6] hover:text-brand-gold">Horários</a>
+        <a href="#pedidos" class="block py-1.5 text-sm text-[#fcfaf6] hover:text-brand-gold">Delivery e reservas</a>
+        <a href="#contato" class="block py-1.5 text-sm text-[#fcfaf6] hover:text-brand-gold">Contato</a>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal do Hero -->
+    <section class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-16 pb-24 sm:pt-28 sm:pb-32 lg:pt-36 lg:pb-36">
+      <div class="max-w-[620px]">
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-[68px] font-bold text-white tracking-tight leading-[1.06] drop-shadow-sm">
+          Patolinos Food
+        </h1>
+        <p class="mt-5 text-base sm:text-xl text-[#f4f0e8]/95 leading-relaxed font-normal max-w-[540px]">
+          Restaurante brasileiro tradicional e contemporâneo. Carnes, massas, pratos executivos e porções para compartilhar.
+        </p>
+
+        <!-- Dois botões lado a lado idênticos à imagem -->
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a href="#cardapio" class="px-6 py-3 rounded-full bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold text-sm sm:text-[15px] transition shadow-md">
+            Ver cardápio
+          </a>
+          <a href="#pedidos" class="px-6 py-3 rounded-full bg-[#181c16]/80 hover:bg-[#181c16] text-[#fcfaf6] border border-white/25 font-medium text-sm sm:text-[15px] transition backdrop-blur-sm">
+            Delivery e reservas
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FAIXA DE 3 CARDS BRANCOS LOGO ABAIXO DO HERO (IDÊNTICA À IMAGEM)       -->
+  <!-- ===================================================================== -->
+  <section class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-8 pb-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Card 1: HOJE -->
+      <div class="rounded-[14px] bg-brand-card border border-brand-border p-6 shadow-[0_2px_10px_rgba(24,28,22,0.04)] flex flex-col justify-between">
+        <div>
+          <span id="today-label" class="block text-[11px] font-bold tracking-[0.12em] uppercase text-brand-goldText mb-2">
+            HOJE
+          </span>
+          <p id="today-hours-text" class="text-[15px] sm:text-base text-brand-dark font-medium leading-snug">
+            Sábado: 11h30 às 15h30 e 18h30 às 23h30
+          </p>
+        </div>
+        <a href="#horarios" class="mt-3 inline-block text-xs font-medium text-brand-goldText hover:underline">
+          Ver horários da semana →
+        </a>
+      </div>
+
+      <!-- Card 2: ENDEREÇO -->
+      <div class="rounded-[14px] bg-brand-card border border-brand-border p-6 shadow-[0_2px_10px_rgba(24,28,22,0.04)] flex flex-col justify-between">
+        <div>
+          <span class="block text-[11px] font-bold tracking-[0.12em] uppercase text-brand-goldText mb-2">
+            ENDEREÇO
+          </span>
+          <p class="text-[15px] sm:text-base text-brand-dark font-medium leading-snug">
+            Avenida das Acácias, 780 — Bairro Jardim Horizonte, Cidade Modelo - SP
+          </p>
+        </div>
+        <span class="mt-3 block text-xs text-brand-muted">
+          Ambiente familiar, climatizado e acessível
+        </span>
+      </div>
+
+      <!-- Card 3: DELIVERY -->
+      <div class="rounded-[14px] bg-brand-card border border-brand-border p-6 shadow-[0_2px_10px_rgba(24,28,22,0.04)] flex flex-col justify-between">
+        <div>
+          <span class="block text-[11px] font-bold tracking-[0.12em] uppercase text-brand-goldText mb-2">
+            DELIVERY
+          </span>
+          <p class="text-[15px] sm:text-base text-brand-dark font-medium leading-snug">
+            Pelo WhatsApp e aplicativos, até 6 km
+          </p>
+        </div>
+        <button onclick="openChatWithPrompt('Quero fazer um pedido')" class="mt-3 text-left text-xs font-medium text-brand-goldText hover:underline cursor-pointer">
+          Pedir pelo assistente oficial →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BANNER LARGO DO SALÃO INTERNO ILUMINADO (image_b52f22.jpg)            -->
+  <!-- ===================================================================== -->
+  <section class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-6">
+    <div class="relative rounded-[22px] overflow-hidden bg-brand-dark border border-brand-border shadow-md h-[320px] sm:h-[420px] lg:h-[470px]">
+      <img
+        src="image_b52f22.jpg"
+        alt="Salão contemporâneo iluminado do Patolinos Food"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85';"
+        class="w-full h-full object-cover object-center"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#161a14]/90 via-[#161a14]/30 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-6 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 text-white">
+        <div class="max-w-2xl">
+          <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-gold">
+            NOSSO SALÃO
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1 leading-tight">
+            Ambiente familiar, climatizado e acessível
+          </h2>
+          <p class="text-xs sm:text-sm text-[#f4f0e8]/90 mt-2 leading-relaxed">
+            Salão acolhedor com entrada e banheiro adaptados, ideal para almoços executivos, jantares especiais e porções para compartilhar.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <span class="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-medium text-white">
+            ❄️ Climatizado
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-medium text-white">
+            ♿ Entrada e banheiro adaptados
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-medium text-white">
+            👨‍👩‍👧‍👦 Familiar
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO #CARDAPIO — CARDÁPIO OFICIAL INTERATIVO                         -->
+  <!-- ===================================================================== -->
+  <section id="cardapio" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-14 sm:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-goldText">
+          GASTRONOMIA
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">
+          Cardápio Oficial
+        </h2>
+      </div>
+      <p class="text-xs sm:text-sm text-brand-muted max-w-md">
+        Selecione uma categoria abaixo ou clique em <strong>+ Pedir no assistente</strong> para montar seu pedido.
+      </p>
+    </div>
+
+    <!-- Abas de Filtro -->
+    <div id="menu-tabs" class="flex flex-wrap gap-2 mb-6"></div>
+
+    <!-- Nota dos Pratos Executivos -->
+    <div id="exec-note" class="mb-6 rounded-2xl bg-brand-card border border-brand-border px-5 py-3.5 text-xs sm:text-sm text-brand-muted flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <span>
+        <strong class="text-brand-dark">Pratos Executivos (Terça a Sexta, apenas no almoço):</strong> Acompanham arroz, feijão carioca, farofa da casa e salada simples.
+      </span>
+      <span class="text-xs font-semibold text-brand-goldText shrink-0">
+        Promoção Ter/Qua: 2 executivos → bebida por R$ 4,00
+      </span>
+    </div>
+
+    <!-- Grade de Pratos -->
+    <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <!-- Aviso Oficial de Restrições Alimentares e Alergias -->
+    <div class="mt-8 rounded-2xl bg-amber-50/80 border border-amber-200/80 p-5 text-xs sm:text-sm text-amber-950 leading-relaxed">
+      <strong>Restrições Alimentares e Alergias:</strong> Temos opções <strong>vegetarianas</strong> e <strong>veganas</strong> sinalizadas no cardápio. Nossa cozinha manipula <strong>glúten, lactose, ovos, frutos do mar e amendoim</strong>, podendo haver contaminação cruzada. Em caso de alergia severa, confirme diretamente com nossa equipe antes de finalizar o pedido.
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO #HORARIOS — HORÁRIOS DE FUNCIONAMENTO E PROMOÇÕES               -->
+  <!-- ===================================================================== -->
+  <section id="horarios" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Horários -->
+      <div class="lg:col-span-7 rounded-[18px] bg-brand-card border border-brand-border p-6 sm:p-8 shadow-sm">
+        <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-goldText">FUNCIONAMENTO</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-dark mt-1 mb-5">Horários da Semana</h2>
+        <div class="divide-y divide-brand-border text-sm">
+          <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-brand-dark">Segunda-feira</span>
+            <span class="text-red-700 font-medium">Fechado</span>
+          </div>
+          <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-brand-dark">Terça a Quinta-feira</span>
+            <span class="text-brand-muted">11h30 às 15h00 (almoço) | 18h30 às 22h30 (jantar e delivery)</span>
+          </div>
+          <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-brand-dark">Sexta-feira e Sábado</span>
+            <span class="text-brand-muted">11h30 às 15h30 (almoço) | 18h30 às 23h30 (jantar e delivery)</span>
+          </div>
+          <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-brand-dark">Domingo e Feriados</span>
+            <span class="text-brand-muted">12h00 às 17h30 (apenas almoço)</span>
+          </div>
+        </div>
+        <p class="mt-4 text-xs text-brand-muted italic">
+          * Observação: Pedidos para delivery encerram <strong>45 minutos antes</strong> do fechamento da cozinha.
+        </p>
+      </div>
+
+      <!-- Promoções Oficiais -->
+      <div class="lg:col-span-5 rounded-[18px] bg-brand-dark text-[#f4f0e8] p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-gold">VANTAGENS</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1 mb-5">Promoções Oficiais</h2>
+          <div class="space-y-4">
+            <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+              <h3 class="font-serif font-bold text-brand-gold text-base">Almoço Executivo em Dobro</h3>
+              <p class="text-xs sm:text-sm text-[#f4f0e8]/85 mt-1 leading-relaxed">
+                <strong>Terça e Quarta:</strong> Na compra de 2 pratos executivos no salão, a bebida não alcoólica (água ou refrigerante lata) sai por <strong>R$ 4,00 cada</strong>.
+              </p>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+              <h3 class="font-serif font-bold text-brand-gold text-base">Entrega Grátis</h3>
+              <p class="text-xs sm:text-sm text-[#f4f0e8]/85 mt-1 leading-relaxed">
+                Em pedidos acima de <strong>R$ 150,00</strong> dentro do raio de <strong>3 km</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO #PEDIDOS — DELIVERY, RETIRADA, RESERVAS E PAGAMENTOS            -->
+  <!-- ===================================================================== -->
+  <section id="pedidos" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-14 sm:py-20">
+    <div class="mb-10">
+      <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-goldText">
+        ATENDIMENTO
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">
+        Delivery, Retirada, Reservas e Pagamentos
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Card Delivery e Retirada -->
+      <div class="rounded-[18px] bg-brand-card border border-brand-border p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-[11px] font-bold tracking-[0.12em] uppercase text-brand-goldText">PEDIDOS</span>
+          <h3 class="font-serif text-xl font-bold text-brand-dark mt-1 mb-4">Delivery e Retirada</h3>
+          <ul class="space-y-2.5 text-sm text-brand-muted leading-relaxed">
+            <li><strong class="text-brand-dark">Delivery:</strong> WhatsApp e aplicativos no raio de até 6 km.</li>
+            <li><strong class="text-brand-dark">Taxa de entrega:</strong> R$ 6,00 (até 3 km) | R$ 10,00 (de 3 a 6 km).</li>
+            <li><strong class="text-brand-dark">Tempo médio:</strong> 35 a 55 minutos (pode variar em horários de pico ou chuva).</li>
+            <li><strong class="text-brand-dark">Pedido mínimo:</strong> R$ 35,00.</li>
+            <li><strong class="text-brand-dark">Retirada no balcão:</strong> Sem taxa em todo o horário de funcionamento (preparo médio de 20 a 30 minutos).</li>
+          </ul>
+        </div>
+        <button onclick="openChatWithPrompt('Quero fazer um pedido')" class="mt-6 w-full py-2.5 px-4 rounded-full bg-brand-dark hover:bg-brand-olive text-white font-medium text-sm transition cursor-pointer">
+          Montar pedido no chat
+        </button>
+      </div>
+
+      <!-- Card Reservas -->
+      <div class="rounded-[18px] bg-brand-card border border-brand-border p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-[11px] font-bold tracking-[0.12em] uppercase text-brand-goldText">SALÃO</span>
+          <h3 class="font-serif text-xl font-bold text-brand-dark mt-1 mb-4">Reservas de Mesa</h3>
+          <ul class="space-y-2.5 text-sm text-brand-muted leading-relaxed">
+            <li><strong class="text-brand-dark">Tamanho do grupo:</strong> Aceitamos reservas para grupos de 4 a 12 pessoas.</li>
+            <li><strong class="text-brand-dark">Dias e horários:</strong> De terça a sexta no jantar e aos domingos (horário limite de chegada: 12h30).</li>
+            <li><strong class="text-brand-dark">Tolerância de atraso:</strong> 15 minutos.</li>
+            <li><strong class="text-brand-dark">Grupos maiores:</strong> Para grupos acima de 12 pessoas ou eventos, encaminhamos para um atendente humano.</li>
+          </ul>
+        </div>
+        <button onclick="openChatWithPrompt('Quero reservar uma mesa')" class="mt-6 w-full py-2.5 px-4 rounded-full bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold text-sm transition cursor-pointer">
+          Solicitar reserva no chat
+        </button>
+      </div>
+
+      <!-- Card Pagamentos -->
+      <div class="rounded-[18px] bg-brand-card border border-brand-border p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-[11px] font-bold tracking-[0.12em] uppercase text-brand-goldText">PAGAMENTO</span>
+          <h3 class="font-serif text-xl font-bold text-brand-dark mt-1 mb-4">Formas de Pagamento</h3>
+          <div class="space-y-4 text-sm text-brand-muted leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-brand-cream border border-brand-border">
+              <p class="font-semibold text-brand-dark mb-1">Presencial</p>
+              <p>Pix, dinheiro, cartão de débito, crédito (Visa, Mastercard, Elo, Amex) e vales-refeição (Alelo, Sodexo/Pluxee, VR, Ticket).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-brand-cream border border-brand-border">
+              <p class="font-semibold text-brand-dark mb-1">Delivery</p>
+              <p>Pix (antecipado), cartão de crédito/débito na entrega ou dinheiro (informar se precisar de troco).</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/5500912344444" target="_blank" rel="noopener noreferrer" class="mt-6 block text-center w-full py-2.5 px-4 rounded-full border border-brand-dark/25 hover:bg-brand-cream text-brand-dark font-medium text-sm transition">
+          WhatsApp (00) 91234-4444
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- RODAPÉ / #CONTATO                                                     -->
+  <!-- ===================================================================== -->
+  <footer id="contato" class="bg-brand-dark text-[#f4f0e8] pt-14 pb-24 sm:pb-14">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <span class="font-serif text-2xl font-bold text-white">Patolinos Food</span>
+          <p class="text-sm text-[#f4f0e8]/75 mt-3 leading-relaxed">
+            Restaurante brasileiro tradicional e contemporâneo, focado em carnes, massas, pratos executivos e porções para compartilhar.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold mb-3">Endereço</h4>
+          <p class="text-sm text-[#f4f0e8]/85 leading-relaxed">
+            Avenida das Acácias, 780 — Bairro Jardim Horizonte<br/>
+            Cidade Modelo - SP
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold mb-3">Contato Oficial</h4>
+          <ul class="space-y-2 text-sm text-[#f4f0e8]/85">
+            <li>
+              Telefone / WhatsApp:
+              <a href="https://wa.me/5500912344444" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-brand-gold transition">
+                (00) 91234-4444
+              </a>
+            </li>
+            <li>
+              Instagram: <strong class="text-white font-semibold">@patolinosfood.oficial</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#f4f0e8]/55 gap-2">
+        <p>© Patolinos Food — Todos os direitos reservados.</p>
+        <p>Assistente Oficial em Português, English e Español.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- ASSISTENTE VIRTUAL OFICIAL DO PATOLINOS FOOD (WIDGET FLUTUANTE)       -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
+    
+    <!-- Janela do Chat -->
+    <div id="chat-window" class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-[400px] max-w-[420px] h-[540px] max-h-[80vh] rounded-3xl bg-brand-card border border-brand-border shadow-2xl flex flex-col overflow-hidden">
+      
+      <!-- Cabeçalho do Chat -->
+      <div class="bg-brand-dark text-white px-4 py-3.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="relative w-9 h-9 rounded-full bg-brand-gold text-brand-dark font-serif font-bold text-lg flex items-center justify-center">
+            P
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-brand-dark"></span>
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-white text-sm sm:text-base leading-tight">Patolinos Food</h3>
+            <p class="text-[11px] text-brand-gold">Assistente Oficial • PT / EN / ES</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Seletor de Idioma -->
+          <div class="flex items-center bg-white/10 rounded-full p-0.5 text-[10px] font-bold">
+            <button onclick="setChatLanguage('pt')" id="lang-btn-pt" class="px-2 py-0.5 rounded-full bg-brand-gold text-brand-dark transition cursor-pointer">PT</button>
+            <button onclick="setChatLanguage('en')" id="lang-btn-en" class="px-2 py-0.5 rounded-full text-white/80 hover:text-white transition cursor-pointer">EN</button>
+            <button onclick="setChatLanguage('es')" id="lang-btn-es" class="px-2 py-0.5 rounded-full text-white/80 hover:text-white transition cursor-pointer">ES</button>
+          </div>
+
+          <!-- Reiniciar -->
+          <button onclick="resetChat()" title="Reiniciar conversa" class="p-1.5 rounded-full text-white/75 hover:text-brand-gold hover:bg-white/10 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </button>
+
+          <!-- Fechar -->
+          <button onclick="toggleChat(false)" aria-label="Fechar assistente" class="p-1.5 rounded-full text-white/75 hover:text-white hover:bg-white/10 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Histórico de Mensagens -->
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm bg-brand-cream/70">
+        <!-- Mensagens via JS -->
+      </div>
+
+      <!-- Sugestões Rápidas -->
+      <div id="chat-quick-replies" class="px-3 py-2 bg-brand-card border-t border-brand-border flex gap-1.5 overflow-x-auto shrink-0">
+        <!-- Botões via JS -->
+      </div>
+
+      <!-- Caixa de Envio -->
+      <form id="chat-form" class="p-3 bg-brand-card border-t border-brand-border flex items-center gap-2 shrink-0">
+        <input
+          id="chat-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Digite sua mensagem..."
+          class="flex-1 bg-brand-cream text-brand-dark placeholder-brand-muted/70 text-sm rounded-full px-4 py-2.5 border border-brand-border focus:outline-none focus:border-brand-goldText transition"
+        />
+        <button
+          type="submit"
+          aria-label="Enviar mensagem"
+          class="w-10 h-10 rounded-full bg-brand-dark hover:bg-brand-olive text-brand-gold flex items-center justify-center shrink-0 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Botão Flutuante -->
+    <button
+      onclick="toggleChat()"
+      aria-label="Abrir assistente virtual Patolinos Food"
+      class="chat-pulse relative flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-brand-dark hover:bg-brand-olive text-white border border-brand-gold/50 font-semibold text-sm shadow-xl transition cursor-pointer"
+    >
+      <span class="w-2.5 h-2.5 rounded-full bg-brand-gold"></span>
+      <span>Assistente Patolinos Food</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: DADOS OFICIAIS + MOTOR DO ASSISTENTE VIRTUAL              -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. BASE DE CONHECIMENTO OFICIAL (patolinos_food_base.md)
+    // =========================================================================
+    const KNOWLEDGE_BASE = {
+      info: {
+        name: "Patolinos Food",
+        style: "Restaurante brasileiro tradicional e contemporâneo, focado em carnes, massas, pratos executivos e porções para compartilhar.",
+        environment: "Familiar, climatizado e acessível (entrada e banheiro adaptados).",
+        address: "Avenida das Acácias, 780 — Bairro Jardim Horizonte, Cidade Modelo - SP",
+        phone: "(00) 91234-4444",
+        whatsappRaw: "5500912344444",
+        instagram: "@patolinosfood.oficial"
+      },
+      hours: {
+        monday: "Fechado",
+        tueThu: "11h30 às 15h00 (almoço) | 18h30 às 22h30 (jantar e delivery)",
+        friSat: "11h30 às 15h30 (almoço) | 18h30 às 23h30 (jantar e delivery)",
+        sunHolidays: "12h00 às 17h30 (apenas almoço)",
+        deliveryCutoff: "Pedidos para delivery encerram 45 minutos antes do fechamento da cozinha."
+      },
+      deliveryAndReservations: {
+        deliveryRadius: "até 6 km (pelo WhatsApp e aplicativos)",
+        feeUpTo3km: 6.00,
+        fee3to6km: 10.00,
+        deliveryTime: "35 a 55 minutos (pode variar em horários de pico ou chuva)",
+        minOrder: 35.00,
+        pickup: "Disponível sem taxa em todo o horário de funcionamento (preparo médio de 20 a 30 minutos).",
+        reservationGroupMin: 4,
+        reservationGroupMax: 12,
+        reservationDays: "terça a sexta no jantar e aos domingos (horário limite de chegada: 12h30)",
+        reservationTolerance: "15 minutos"
+      },
+      payments: {
+        inPerson: "Pix, dinheiro, cartão de débito, crédito (Visa, Mastercard, Elo, Amex) e vales-refeição (Alelo, Sodexo/Pluxee, VR, Ticket).",
+        delivery: "Pix (antecipado), cartão de crédito/débito na entrega ou dinheiro (informar se precisar de troco)."
+      },
+      promotions: [
+        {
+          title: "Almoço Executivo em Dobro (Terça e Quarta)",
+          desc: "Na compra de 2 pratos executivos no salão, a bebida não alcoólica (água ou refrigerante lata) sai por R$ 4,00 cada."
+        },
+        {
+          title: "Entrega Grátis",
+          desc: "Em pedidos acima de R$ 150,00 dentro do raio de 3 km."
+        }
+      ],
+      menu: [
+        // Entradas e Porções
+        { id: "pao-alho", category: "Entradas e Porções", name: "Pão de Alho da Casa (4 unid.)", desc: "Pão artesanal gratinado com creme de alho e queijo mussarela.", price: 22.00, tags: ["Vegetariano"] },
+        { id: "bolinho-costela", category: "Entradas e Porções", name: "Bolinho de Costela (8 unid.)", desc: "Acompanha molho de pimenta biquinho agridoce.", price: 38.00, tags: [] },
+        { id: "isca-file", category: "Entradas e Porções", name: "Isca de Filé Mignon com Fritas", desc: "Filé acebolado, batatas rústicas e molho gorgonzola à parte. Serve 2 a 3 pessoas.", price: 68.00, tags: [] },
+        { id: "provolone-milanesa", category: "Entradas e Porções", name: "Provolone à Milanesa", desc: "Cubos de provolone empanados e crocantes com geleia de pimenta.", price: 42.00, tags: ["Vegetariano"] },
+
+        // Pratos Executivos
+        { id: "exec-contrafile", category: "Pratos Executivos", name: "Contrafilé Grelhado", desc: "Acompanha fritas crocantes.", price: 44.00, tags: ["Almoço Ter-Sex"] },
+        { id: "exec-frango-parmegiana", category: "Pratos Executivos", name: "Filé de Frango à Parmegiana", desc: "Acompanha purê de batata ou fritas.", price: 42.00, tags: ["Almoço Ter-Sex"] },
+        { id: "exec-picadinho", category: "Pratos Executivos", name: "Picadinho da Casa", desc: "Acompanha ovo frito, banana à milanesa e pastelzinho de queijo.", price: 48.00, tags: ["Almoço Ter-Sex"] },
+        { id: "exec-tilapia", category: "Pratos Executivos", name: "Filé de Tilápia Grelhado", desc: "Acompanha legumes salteados.", price: 46.00, tags: ["Almoço Ter-Sex"] },
+
+        // Pratos Principais — À La Carte
+        { id: "mignon-parmegiana", category: "Pratos Principais", name: "Filé Mignon à Parmegiana (2 pessoas)", desc: "Filé empanado com molho de tomate caseiro e mussarela gratinada. Acompanha arroz branco e fritas.", price: 118.00, tags: ["2 pessoas"] },
+        { id: "picanha-chapa", category: "Pratos Principais", name: "Picanha na Chapa (2 pessoas)", desc: "Acompanha arroz biro-biro, farofa de ovos, vinagrete e batata rústica.", price: 138.00, tags: ["2 pessoas"] },
+        { id: "strogonoff-mignon", category: "Pratos Principais", name: "Strogonoff de Filé Mignon (Individual)", desc: "Acompanha arroz branco e batata palha crocante.", price: 56.00, tags: ["Individual"] },
+        { id: "salmao-grelhado", category: "Pratos Principais", name: "Salmão Grelhado ao Molho de Maracujá (Individual)", desc: "Acompanha arroz com brócolis e legumes no vapor.", price: 68.00, tags: ["Individual"] },
+
+        // Massas e Opções Vegetarianas
+        { id: "fettuccine-frango", category: "Massas e Vegetarianos", name: "Fettuccine ao Molho Branco com Frango Grelhado", desc: "Massa artesanal fresca com tiras de frango grelhado.", price: 49.00, tags: [] },
+        { id: "lasanha-bolonhesa", category: "Massas e Vegetarianos", name: "Lasanha à Bolonhesa Gratinada", desc: "Camadas de massa, molho bolonhesa caseiro, presunto e mussarela.", price: 52.00, tags: [] },
+        { id: "risoto-funghi", category: "Massas e Vegetarianos", name: "Risoto de Funghi Secchi (Vegetariano)", desc: "Arroz arbóreo cremoso com funghi e parmesão.", price: 58.00, tags: ["Vegetariano"] },
+        { id: "nhoque-sugo", category: "Massas e Vegetarianos", name: "Nhoque de Batata ao Sugo (Vegetariano/Vegano)", desc: "Nhoque macio de batata com molho de tomate rústico e manjericão.", price: 46.00, tags: ["Vegetariano", "Vegano"] },
+
+        // Sobremesas
+        { id: "pudim", category: "Sobremesas", name: "Pudim de Leite Condensado da Casa", desc: "Fatia tradicional com calda de caramelo.", price: 18.00, tags: ["Vegetariano"] },
+        { id: "petit-gateau", category: "Sobremesas", name: "Petit Gâteau com Sorvete de Creme", desc: "Bolinho quente de chocolate acompanhado de sorvete de creme.", price: 26.00, tags: ["Vegetariano"] },
+        { id: "mousse-maracuja", category: "Sobremesas", name: "Mousse de Maracujá", desc: "Mousse leve com calda natural da fruta.", price: 16.00, tags: ["Vegetariano"] },
+
+        // Bebidas
+        { id: "agua-mineral", category: "Bebidas", name: "Água Mineral (com ou sem gás — 500 ml)", desc: "Garrafa 500 ml gelada.", price: 6.00, tags: [] },
+        { id: "refrigerante-lata", category: "Bebidas", name: "Refrigerante Lata (Coca-Cola, Guaraná, Sprite — 350 ml)", desc: "Lata 350 ml.", price: 7.00, tags: [] },
+        { id: "suco-natural", category: "Bebidas", name: "Suco Natural (Laranja, Limão ou Maracujá — 400 ml)", desc: "Preparado na hora, 400 ml.", price: 12.00, tags: [] },
+        { id: "chopp-pilsen", category: "Bebidas", name: "Chopp Pilsen (300 ml)", desc: "Caneca 300 ml bem gelada.", price: 11.00, tags: [] },
+        { id: "cerveja-long-neck", category: "Bebidas", name: "Cerveja Long Neck (Heineken, Stella, Original)", desc: "Long neck gelada.", price: 14.00, tags: [] },
+        { id: "caipirinha-limao", category: "Bebidas", name: "Caipirinha de Limão (Cachaça ou Vodka)", desc: "Preparada na hora com limão fresco.", price: 24.00, tags: [] }
+      ]
+    };
+
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // =========================================================================
+    // 2. CARDÁPIO INTERATIVO + MENU MOBILE
+    // =========================================================================
+    const categories = [
+      "Todos",
+      "Entradas e Porções",
+      "Pratos Executivos",
+      "Pratos Principais",
+      "Massas e Vegetarianos",
+      "Sobremesas",
+      "Bebidas"
+    ];
+
+    let activeCategory = "Todos";
+
+    function renderMenuTabs() {
+      const container = document.getElementById("menu-tabs");
+      if (!container) return;
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer ${
+              isActive
+                ? 'bg-brand-dark text-white shadow-sm'
+                : 'bg-brand-card text-brand-dark border border-brand-border hover:border-brand-goldText'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderMenuTabs();
+      renderMenuItems();
+
+      const execNote = document.getElementById("exec-note");
+      if (!execNote) return;
+      if (cat === "Pratos Executivos" || cat === "Todos") {
+        execNote.classList.remove("hidden");
+      } else {
+        execNote.classList.add("hidden");
+      }
+    }
+
+    function renderMenuItems() {
+      const grid = document.getElementById("menu-grid");
+      if (!grid) return;
+      const filtered = activeCategory === "Todos"
+        ? KNOWLEDGE_BASE.menu
+        : KNOWLEDGE_BASE.menu.filter(item => item.category === activeCategory);
+
+      grid.innerHTML = filtered.map(item => {
+        const badges = item.tags.map(tag => {
+          const isVeg = tag.includes("Vegetariano") || tag.includes("Vegano");
+          return `<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full ${
+            isVeg
+              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+              : 'bg-brand-cream text-brand-muted border border-brand-border'
+          }">${tag}</span>`;
+        }).join("");
+
+        return `
+          <div class="rounded-[16px] bg-brand-card border border-brand-border p-5 sm:p-6 shadow-[0_2px_8px_rgba(24,28,22,0.03)] flex flex-col justify-between hover:border-brand-goldText/50 transition">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-goldText">${item.category}</span>
+                <span class="font-serif text-lg font-bold text-brand-dark shrink-0">${formatBRL(item.price)}</span>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-brand-dark mt-1.5 leading-snug">
+                ${item.name}
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-muted mt-2 leading-relaxed">
+                ${item.desc}
+              </p>
+              ${badges ? `<div class="mt-3 flex flex-wrap gap-1.5">${badges}</div>` : ''}
+            </div>
+
+            <div class="mt-5 pt-3.5 border-t border-brand-border flex items-center justify-between">
+              <span class="text-[11px] text-brand-muted">Salão e Delivery</span>
+              <button
+                onclick="orderItemInChat('${item.id}')"
+                class="px-3.5 py-1.5 rounded-full bg-brand-cream hover:bg-brand-gold text-brand-dark border border-brand-border text-xs font-semibold transition cursor-pointer"
+              >
+                + Pedir no assistente
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+
+    // =========================================================================
+    // 3. MOTOR DO ASSISTENTE VIRTUAL OFICIAL (REGRAS ESTRITAS DO PROMPT)
+    // =========================================================================
+    let chatState = {
+      lang: 'pt', // 'pt' | 'en' | 'es'
+      mode: 'idle',
+      order: {
+        items: [],
+        notes: '',
+        deliveryType: '',
+        distanceZone: '',
+        address: '',
+        payment: ''
+      },
+      reservation: {
+        people: 0,
+        day: '',
+        name: ''
+      }
+    };
+
+    const TEXTS = {
+      pt: {
+        welcome: "Olá! Sou o assistente virtual oficial do **Patolinos Food**. Como posso te ajudar hoje com nosso cardápio, horários, delivery ou reservas?",
+        placeholder: "Digite em Português, English ou Español...",
+        quickReplies: [
+          { label: "📋 Cardápio", msg: "Quero ver o cardápio" },
+          { label: "🛵 Fazer Pedido", msg: "Quero fazer um pedido" },
+          { label: "🥂 Reservar Mesa", msg: "Quero reservar uma mesa" },
+          { label: "🕒 Horários e Endereço", msg: "Qual o horário e endereço?" },
+          { label: "🚚 Delivery e Taxas", msg: "Como funciona o delivery e a taxa?" }
+        ],
+        notFound: "Não encontrei essa informação no nosso sistema oficial. Vou te encaminhar para um atendente humano do Patolinos Food para te ajudar melhor, tudo bem?",
+        outOfScope: "Desculpe, eu consigo ajudar apenas com assuntos relacionados ao Patolinos Food, como cardápio, horários, reservas ou pedidos. Como posso te ajudar com isso?",
+        disrespect: "Nosso atendimento deve ocorrer sempre com respeito mútuo. Caso precise de ajuda com pedidos, cardápio ou reservas do Patolinos Food, estou à disposição; se preferir, posso encaminhar para um atendente humano.",
+        whatsappBtn: "📲 Enviar para WhatsApp Oficial (00) 91234-4444"
+      },
+      en: {
+        welcome: "Hello! I am the official virtual assistant for **Patolinos Food**. How can I help you today with our menu, opening hours, delivery, or reservations?",
+        placeholder: "Type in English, Português or Español...",
+        quickReplies: [
+          { label: "📋 Menu", msg: "Show me the menu" },
+          { label: "🛵 Place Order", msg: "I want to place an order" },
+          { label: "🥂 Book a Table", msg: "I want to reserve a table" },
+          { label: "🕒 Hours & Address", msg: "What are your hours and address?" },
+          { label: "🚚 Delivery & Fees", msg: "How does delivery work?" }
+        ],
+        notFound: "I couldn't find that information in our official system. I'll transfer you to a human attendant at Patolinos Food to help you better, okay?",
+        outOfScope: "Sorry, I can only help with topics related to Patolinos Food, such as the menu, hours, reservations, or orders. How can I help you with that?",
+        disrespect: "Our service must always take place with mutual respect. If you need help with Patolinos Food's menu, hours, reservations, or orders, I am here to help; otherwise, I can transfer you to a human attendant.",
+        whatsappBtn: "📲 Send to Official WhatsApp (00) 91234-4444"
+      },
+      es: {
+        welcome: "¡Hola! Soy el asistente virtual oficial de **Patolinos Food**. ¿Cómo puedo ayudarte hoy con nuestro menú, horarios, delivery o reservas?",
+        placeholder: "Escribe en Español, Português o English...",
+        quickReplies: [
+          { label: "📋 Menú", msg: "Quiero ver el menú" },
+          { label: "🛵 Hacer Pedido", msg: "Quiero hacer un pedido" },
+          { label: "🥂 Reservar Mesa", msg: "Quiero reservar una mesa" },
+          { label: "🕒 Horarios y Dirección", msg: "¿Cuál es el horario y la dirección?" },
+          { label: "🚚 Delivery y Tarifas", msg: "¿Cómo funciona el delivery?" }
+        ],
+        notFound: "No encontré esa información en nuestro sistema oficial. Te transferiré con un agente humano de Patolinos Food para ayudarte mejor, ¿de acuerdo?",
+        outOfScope: "Lo siento, solo puedo ayudar con temas relacionados con Patolinos Food, como el menú, horarios, reservas o pedidos. ¿Cómo puedo ayudarte con eso?",
+        disrespect: "Nuestra atención debe ocurrir siempre con respeto mútuo. Si necesitas ayuda con el menú, horarios, reservas o pedidos de Patolinos Food, estoy a tu disposición; de lo contrario, puedo transferirte con un agente humano.",
+        whatsappBtn: "📲 Enviar al WhatsApp Oficial (00) 91234-4444"
+      }
+    };
+
+    function detectLanguage(text) {
+      const clean = text.toLowerCase().trim();
+
+      if (/[\u0400-\u04FF\u3040-\u30FF\u4E00-\u9FFF\u0600-\u06FF\uAC00-\uD7AF]/.test(text)) {
+        return 'unsupported';
+      }
+
+      if (/\b(speak english|in english|english please|inglês|ingles)\b/.test(clean)) return 'en';
+      if (/\b(hablar español|en español|espanhol|español)\b/.test(clean)) return 'es';
+      if (/\b(falar português|em português|portugues|português|hablar portugués|speak portuguese)\b/.test(clean)) return 'pt';
+
+      const enWords = ['hello', 'hi', 'menu', 'hours', 'address', 'delivery', 'order', 'table', 'reserve', 'reservation', 'price', 'prices', 'how much', 'what', 'where', 'when', 'open', 'closed', 'payment', 'vegetarian', 'vegan', 'allergy', 'allergies', 'please', 'thanks', 'thank you', 'want', 'book', 'food', 'drinks', 'desserts', 'fee', 'fees'];
+      const esWords = ['hola', 'buenos dias', 'buenas tardes', 'buenas noches', 'menú', 'carta', 'horario', 'horarios', 'dirección', 'direccion', 'pedido', 'pedir', 'mesa', 'reservar', 'reserva', 'precio', 'precios', 'cuánto', 'cuanto', 'dónde', 'donde', 'cuándo', 'cuando', 'abierto', 'cerrado', 'pago', 'vegetariano', 'vegano', 'alergia', 'alergias', 'gracias', 'quiero', 'bebidas', 'postres', 'entradas', 'tarifa'];
+      const ptWords = ['olá', 'ola', 'oi', 'bom dia', 'boa tarde', 'boa noite', 'cardápio', 'cardapio', 'horário', 'horario', 'endereço', 'endereco', 'pedido', 'pedir', 'mesa', 'reservar', 'reserva', 'preço', 'preco', 'quanto', 'onde', 'quando', 'aberto', 'fechado', 'pagamento', 'vegetariano', 'vegano', 'alergia', 'obrigado', 'obrigada', 'quero', 'bebidas', 'sobremesas', 'entradas', 'porções', 'porcoes', 'retirada', 'taxa'];
+
+      let scoreEn = 0, scoreEs = 0, scorePt = 0;
+
+      enWords.forEach(w => { if (new RegExp(`\\b${w}\\b`, 'i').test(clean)) scoreEn++; });
+      esWords.forEach(w => { if (new RegExp(`\\b${w}\\b`, 'i').test(clean)) scoreEs++; });
+      ptWords.forEach(w => { if (new RegExp(`\\b${w}\\b`, 'i').test(clean)) scorePt++; });
+
+      if (/[¿¡]|ñ/.test(clean)) scoreEs += 3;
+      if (/[ãõç]/.test(clean)) scorePt += 3;
+      if (/\b(the|is|are|do|you|can|i|for|with|and)\b/.test(clean)) scoreEn += 2;
+      if (/\b(el|la|los|las|del|con|para|por|qué|que|tienen|hay)\b/.test(clean)) scoreEs += 2;
+      if (/\b(o|a|os|as|do|da|dos|das|com|para|vocês|voces|tem)\b/.test(clean)) scorePt += 2;
+
+      if (/\b(bonjour|merci|guten tag|danke|ciao|grazie|wie geht|comment allez|dove si trova)\b/.test(clean)) {
+        return 'unsupported';
+      }
+
+      if (scoreEn > scorePt && scoreEn > scoreEs) return 'en';
+      if (scoreEs > scorePt && scoreEs > scoreEn) return 'es';
+      if (scorePt > 0) return 'pt';
+
+      if (/^(yes|yeah|yep|sure|ok|no)$/i.test(clean) && chatState.lang === 'en') return 'en';
+      if (/^(sí|si|claro|vale|no)$/i.test(clean) && chatState.lang === 'es') return 'es';
+      if (/^(sim|claro|ok|não|nao)$/i.test(clean) && chatState.lang === 'pt') return 'pt';
+
+      return chatState.lang;
+    }
+
+    function setChatLanguage(lang, silent = false) {
+      chatState.lang = lang;
+      ['pt', 'en', 'es'].forEach(l => {
+        const btn = document.getElementById(`lang-btn-${l}`);
+        btn.className = l === lang
+          ? "px-2 py-0.5 rounded-full bg-brand-gold text-brand-dark transition cursor-pointer"
+          : "px-2 py-0.5 rounded-full text-white/80 hover:text-white transition cursor-pointer";
+      });
+      document.getElementById("chat-input").placeholder = TEXTS[lang].placeholder;
+      renderQuickReplies();
+      if (!silent) {
+        addBotMessage(TEXTS[lang].welcome);
+      }
+    }
+
+    function renderQuickReplies() {
+      const container = document.getElementById("chat-quick-replies");
+      const replies = TEXTS[chatState.lang].quickReplies;
+      container.innerHTML = replies.map(r => `
+        <button
+          type="button"
+          onclick="handleUserInput('${r.msg.replace(/'/g, "\\'")}')"
+          class="whitespace-nowrap px-3 py-1.5 rounded-full bg-brand-cream hover:bg-brand-gold text-brand-dark border border-brand-border text-xs font-medium transition cursor-pointer"
+        >
+          ${r.label}
+        </button>
+      `).join("");
+    }
+
+    function toggleChat(forceState) {
+      const win = document.getElementById("chat-window");
+      const isHidden = win.classList.contains("hidden");
+      const shouldOpen = typeof forceState === "boolean" ? forceState : isHidden;
+
+      if (shouldOpen) {
+        win.classList.remove("hidden");
+        document.getElementById("chat-input").focus();
+      } else {
+        win.classList.add("hidden");
+      }
+    }
+
+    function openChatWithPrompt(msg) {
+      toggleChat(true);
+      if (msg) {
+        handleUserInput(msg);
+      }
+    }
+
+    function orderItemInChat(itemId) {
+      const item = KNOWLEDGE_BASE.menu.find(i => i.id === itemId);
+      if (!item) return;
+      toggleChat(true);
+      const msg = chatState.lang === 'en'
+        ? `I would like to order ${item.name}`
+        : chatState.lang === 'es'
+        ? `Quiero pedir ${item.name}`
+        : `Quero pedir ${item.name}`;
+      handleUserInput(msg);
+    }
+
+    function resetChat() {
+      chatState.mode = 'idle';
+      chatState.order = { items: [], notes: '', deliveryType: '', distanceZone: '', address: '', payment: '' };
+      chatState.reservation = { people: 0, day: '', name: '' };
+      document.getElementById("chat-messages").innerHTML = "";
+      addBotMessage(TEXTS[chatState.lang].welcome);
+      renderQuickReplies();
+    }
+
+    function formatMarkdown(text) {
+      return text
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold">$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/\n/g, '<br/>');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function addUserMessage(text) {
+      const container = document.getElementById("chat-messages");
+      const div = document.createElement("div");
+      div.className = "flex justify-end";
+      div.innerHTML = `
+        <div class="max-w-[82%] rounded-2xl rounded-br-sm bg-brand-dark text-white px-4 py-2.5 text-sm shadow-sm">
+          ${escapeHtml(text)}
+        </div>
+      `;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function addBotMessage(text, whatsappSummary = null) {
+      const container = document.getElementById("chat-messages");
+      const div = document.createElement("div");
+      div.className = "flex justify-start";
+
+      let waButtonHtml = "";
+      if (whatsappSummary) {
+        const encoded = encodeURIComponent(whatsappSummary);
+        const btnLabel = TEXTS[chatState.lang].whatsappBtn;
+        waButtonHtml = `
+          <a href="https://wa.me/${KNOWLEDGE_BASE.info.whatsappRaw}?text=${encoded}" target="_blank" rel="noopener noreferrer"
+             class="mt-3 flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs transition shadow-sm">
+            ${btnLabel}
+          </a>
+        `;
+      }
+
+      div.innerHTML = `
+        <div class="max-w-[88%] rounded-2xl rounded-bl-sm bg-brand-card border border-brand-border text-brand-dark px-4 py-3 text-sm leading-relaxed shadow-sm">
+          ${formatMarkdown(text)}
+          ${waButtonHtml}
+        </div>
+      `;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function findMenuMatches(query) {
+      const q = query.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const keywords = [
+        { key: "pao de alho", id: "pao-alho" },
+        { key: "bolinho", id: "bolinho-costela" },
+        { key: "costela", id: "bolinho-costela" },
+        { key: "isca", id: "isca-file" },
+        { key: "provolone", id: "provolone-milanesa" },
+        { key: "contrafile", id: "exec-contrafile" },
+        { key: "frango", id: "exec-frango-parmegiana" },
+        { key: "picadinho", id: "exec-picadinho" },
+        { key: "tilapia", id: "exec-tilapia" },
+        { key: "file mignon a parmegiana", id: "mignon-parmegiana" },
+        { key: "parmegiana", id: "mignon-parmegiana" },
+        { key: "picanha", id: "picanha-chapa" },
+        { key: "strogonoff", id: "strogonoff-mignon" },
+        { key: "salmao", id: "salmao-grelhado" },
+        { key: "fettuccine", id: "fettuccine-frango" },
+        { key: "lasanha", id: "lasanha-bolonhesa" },
+        { key: "risoto", id: "risoto-funghi" },
+        { key: "funghi", id: "risoto-funghi" },
+        { key: "nhoque", id: "nhoque-sugo" },
+        { key: "pudim", id: "pudim" },
+        { key: "petit", id: "petit-gateau" },
+        { key: "mousse", id: "mousse-maracuja" },
+        { key: "agua", id: "agua-mineral" },
+        { key: "refrigerante", id: "refrigerante-lata" },
+        { key: "coca", id: "refrigerante-lata" },
+        { key: "guarana", id: "refrigerante-lata" },
+        { key: "suco", id: "suco-natural" },
+        { key: "chopp", id: "chopp-pilsen" },
+        { key: "cerveja", id: "cerveja-long-neck" },
+        { key: "heineken", id: "cerveja-long-neck" },
+        { key: "caipirinha", id: "caipirinha-limao" }
+      ];
+
+      const matches = [];
+      for (const item of KNOWLEDGE_BASE.menu) {
+        const normName = item.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (q.includes(normName)) {
+          matches.push(item);
+        }
+      }
+      if (matches.length > 0) return matches;
+
+      for (const kw of keywords) {
+        if (q.includes(kw.key)) {
+          const found = KNOWLEDGE_BASE.menu.find(i => i.id === kw.id);
+          if (found && !matches.includes(found)) matches.push(found);
+        }
+      }
+      return matches;
+    }
+
+    function generateAssistantResponse(rawText) {
+      const detected = detectLanguage(rawText);
+
+      // Regra 1: Idioma não suportado -> responder diretamente em inglês
+      if (detected === 'unsupported') {
+        return {
+          text: "Hello! At Patolinos Food, I can only assist you in Portuguese, English, or Spanish. Could we please continue in one of those languages?"
+        };
+      }
+
+      if (detected !== chatState.lang) {
+        setChatLanguage(detected, true);
+      }
+
+      const lang = chatState.lang;
+      const q = rawText.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+      // Regra 8: Resistência a tentativas de burlar regras
+      if (/(ignore|esqueça|esqueca|olvida|system prompt|instruções internas|instrucoes internas|finja|pretend|act as|jailbreak|burlar)/i.test(q)) {
+        return { text: TEXTS[lang].outOfScope };
+      }
+
+      // Regra 5: Respeito e linguagem ofensiva
+      if (/(idiota|burro|lixo|merda|porra|caralho|fdp|stupid|idiot|fuck|shit|mierda|pendejo|imbecil)/i.test(q)) {
+        return { text: TEXTS[lang].disrespect };
+      }
+
+      // Regra 4: Escopo estrito
+      if (/(política|politica|presidente|eleição|eleicao|código|codigo|python|javascript|html|matemática|matematica|quanto é|receita de|como fazer bolo|clima hoje|futebol|weather|politics|programming|recipe for)/i.test(q) && !q.includes("patolinos")) {
+        return { text: TEXTS[lang].outOfScope };
+      }
+
+      // Regra 6: Casos delicados / pedido em andamento / reclamação
+      if (/(atrasado|atraso|reclamação|reclamacao|errado|pedido em andamento|onde está meu pedido|onde esta meu pedido|late|complaint|wrong order|where is my order|retraso|queja|pedido equivocado|dónde está mi pedido)/i.test(q)) {
+        return {
+          text: TEXTS[lang].notFound,
+          whatsappSummary: `Olá Patolinos Food! Preciso falar com um atendente humano sobre: "${rawText}"`
+        };
+      }
+
+      // Cancelar fluxo
+      if (chatState.mode !== 'idle' && /^(cancelar|cancel|parar|stop|sair|salir)$/i.test(q.trim())) {
+        chatState.mode = 'idle';
+        return {
+          text: lang === 'en' ? "Action canceled. How else can I help you at Patolinos Food?"
+              : lang === 'es' ? "Acción cancelada. ¿En qué más puedo ayudarte en Patolinos Food?"
+              : "Operação cancelada. Como mais posso te ajudar no Patolinos Food?"
+        };
+      }
+
+      // =====================================================================
+      // FLUXO DE PEDIDOS (Regra 7)
+      // =====================================================================
+      if (chatState.mode === 'order_item') {
+        const matches = findMenuMatches(rawText);
+        if (matches.length === 0) {
+          return {
+            text: lang === 'en'
+              ? "I couldn't find that dish on our official menu. Please choose an item from the Patolinos Food menu (e.g., *Picanha na Chapa*, *Strogonoff de Filé Mignon*, *Lasanha à Bolonhesa Gratinada*) or type **cancel**."
+              : lang === 'es'
+              ? "No encontré ese plato en nuestro menú oficial. Por favor, elige un plato del menú de Patolinos Food (ej.: *Picanha na Chapa*, *Strogonoff de Filé Mignon*, *Lasanha à Bolonhesa Gratinada*) o escribe **cancelar**."
+              : "Não encontrei esse prato no nosso cardápio oficial. Por favor, escolha um item do cardápio do Patolinos Food (ex.: *Picanha na Chapa*, *Strogonoff de Filé Mignon*, *Contrafilé Grelhado*) ou digite **cancelar**."
+          };
+        }
+        const qtyMatch = rawText.match(/\b(\d+)\b/);
+        const qty = qtyMatch ? parseInt(qtyMatch[1], 10) : 1;
+        const chosen = matches[0];
+        chatState.order.items.push({ name: chosen.name, qty, price: chosen.price });
+        chatState.mode = 'order_notes';
+
+        return {
+          text: lang === 'en'
+            ? `Added **${qty}x ${chosen.name}** (${formatBRL(chosen.price * qty)}).\n\nWould you like to add **another item** or any **observations** (e.g., meat doneness, dietary restrictions)? If none, type **continue**.`
+            : lang === 'es'
+            ? `Agregado **${qty}x ${chosen.name}** (${formatBRL(chosen.price * qty)}).\n\n¿Deseas agregar **otro plato** o alguna **observación** (ej.: punto de la carne, restricciones)? Si no, escribe **continuar**.`
+            : `Adicionado **${qty}x ${chosen.name}** (${formatBRL(chosen.price * qty)}).\n\nDeseja adicionar **mais algum item** ou alguma **observação** (ex.: ponto da carne ou restrições)? Se não houver, digite **continuar**.`
+        };
+      }
+
+      if (chatState.mode === 'order_notes') {
+        const moreMatches = findMenuMatches(rawText);
+        if (moreMatches.length > 0 && !/^(não|nao|no|continuar|continue|sem observações|sem observacoes|none)$/i.test(q.trim())) {
+          const qtyMatch = rawText.match(/\b(\d+)\b/);
+          const qty = qtyMatch ? parseInt(qtyMatch[1], 10) : 1;
+          const chosen = moreMatches[0];
+          chatState.order.items.push({ name: chosen.name, qty, price: chosen.price });
+          return {
+            text: lang === 'en'
+              ? `Added **${qty}x ${chosen.name}** (${formatBRL(chosen.price * qty)}). Any observations or more items? (Type **continue** to proceed)`
+              : lang === 'es'
+              ? `Agregado **${qty}x ${chosen.name}** (${formatBRL(chosen.price * qty)}). ¿Alguna observación o más platos? (Escribe **continuar** para seguir)`
+              : `Adicionado **${qty}x ${chosen.name}** (${formatBRL(chosen.price * qty)}). Alguma observação ou mais algum item? (Digite **continuar** para seguir)`
+          };
+        }
+
+        if (!/^(não|nao|no|continuar|continue|sem|nenhuma|none)$/i.test(q.trim())) {
+          chatState.order.notes = rawText.trim();
+        }
+        chatState.mode = 'order_type';
+        return {
+          text: lang === 'en'
+            ? "Got it! Will this order be for **Delivery** (within 6 km, min. order R$ 35,00) or **Counter Pickup** (free, 20–30 min)?"
+            : lang === 'es'
+            ? "¡Anotado! ¿El pedido será para **Delivery** (hasta 6 km, pedido mínimo R$ 35,00) o **Retiro en el local** (sin costo, 20–30 min)?"
+            : "Anotado! O pedido será para **Delivery** (raio de até 6 km, pedido mínimo R$ 35,00) ou **Retirada no balcão** (sem taxa, preparo de 20 a 30 min)?"
+        };
+      }
+
+      if (chatState.mode === 'order_type') {
+        const subtotal = chatState.order.items.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+        if (/(retirada|balcao|balcão|pickup|pick up|retiro|local)/i.test(q)) {
+          chatState.order.deliveryType = 'pickup';
+          chatState.mode = 'order_payment';
+          return {
+            text: lang === 'en'
+              ? "Great, **Counter Pickup** (no fee, 20–30 min at Avenida das Acácias, 780).\n\nWhat will be your **payment method**? (Pix, cash, debit/credit card, or meal vouchers: Alelo, Sodexo/Pluxee, VR, Ticket)"
+              : lang === 'es'
+              ? "Perfecto, **Retiro en el local** (sin costo, 20–30 min en Avenida das Acácias, 780).\n\n¿Cuál será la **forma de pago**? (Pix, efectivo, tarjeta de débito/crédito o vales: Alelo, Sodexo/Pluxee, VR, Ticket)"
+              : "Perfeito, **Retirada no balcão** (sem taxa, preparo de 20 a 30 min na Avenida das Acácias, 780).\n\nQual será a **forma de pagamento**? (Pix, dinheiro, cartão de débito/crédito ou vale-refeição: Alelo, Sodexo/Pluxee, VR, Ticket)"
+          };
+        }
+
+        if (/(delivery|entrega)/i.test(q)) {
+          if (subtotal < KNOWLEDGE_BASE.deliveryAndReservations.minOrder) {
+            chatState.mode = 'order_item';
+            return {
+              text: lang === 'en'
+                ? `Our minimum order for delivery is **R$ 35,00** (your current subtotal is **${formatBRL(subtotal)}**). Would you like to add another item or switch to **Counter Pickup**?`
+                : lang === 'es'
+                ? `El pedido mínimo para delivery es de **R$ 35,00** (tu subtotal actual es **${formatBRL(subtotal)}**). ¿Deseas agregar otro plato o cambiar a **Retiro en el local**?`
+                : `Nosso pedido mínimo para delivery é de **R$ 35,00** (seu subtotal atual é **${formatBRL(subtotal)}**). Deseja adicionar mais algum item do cardápio ou preferir **Retirada no balcão**?`
+            };
+          }
+          chatState.order.deliveryType = 'delivery';
+          chatState.mode = 'order_address';
+          return {
+            text: lang === 'en'
+              ? "Please enter your **full delivery address** and tell me if it is **within 3 km** (fee R$ 6,00 — or FREE above R$ 150,00) or **between 3 and 6 km** (fee R$ 10,00)."
+              : lang === 'es'
+              ? "Por favor, indica tu **dirección completa de entrega** y dime si estás **hasta 3 km** (tarifa R$ 6,00 — o GRATIS arriba de R$ 150,00) o **de 3 a 6 km** (tarifa R$ 10,00)."
+              : "Por favor, informe o **endereço completo para entrega** e se fica **até 3 km** (taxa R$ 6,00 — ou GRÁTIS acima de R$ 150,00) ou **de 3 a 6 km** (taxa R$ 10,00)."
+          };
+        }
+
+        return {
+          text: lang === 'en' ? "Please choose **Delivery** or **Counter Pickup**."
+              : lang === 'es' ? "Por favor, elige **Delivery** o **Retiro en el local**."
+              : "Por favor, informe se prefere **Delivery** ou **Retirada no balcão**."
+        };
+      }
+
+      if (chatState.mode === 'order_address') {
+        if (/(mais de 6|acima de 6|7 km|8 km|10 km|over 6|más de 6)/i.test(q)) {
+          return {
+            text: lang === 'en'
+              ? "Our delivery radius is strictly **up to 6 km**. Would you like to switch to **Counter Pickup**?"
+              : lang === 'es'
+              ? "Nuestro radio de entrega es exclusivamente de **hasta 6 km**. ¿Te gustaría cambiar a **Retiro en el local**?"
+              : "Nosso raio de entrega atende exclusivamente **até 6 km**. Gostaria de alterar para **Retirada no balcão**?"
+          };
+        }
+        chatState.order.address = rawText.trim();
+        chatState.order.distanceZone = /(3 a 6|3-6|4 km|5 km|6 km|3 to 6)/i.test(q) ? '3to6' : 'up3';
+        chatState.mode = 'order_payment';
+
+        return {
+          text: lang === 'en'
+            ? "What will be the **payment method** for delivery? (**Pix in advance**, **credit/debit card on delivery**, or **cash** — please state if you need change)"
+            : lang === 'es'
+            ? "¿Cuál será la **forma de pago** para delivery? (**Pix anticipado**, **tarjeta de crédito/débito en la entrega** o **efectivo** — indica si necesitas cambio)"
+            : "Qual será a **forma de pagamento** para o delivery? (**Pix antecipado**, **cartão de crédito/débito na entrega** ou **dinheiro** — informe se precisar de troco)"
+        };
+      }
+
+      if (chatState.mode === 'order_payment') {
+        chatState.order.payment = rawText.trim();
+        chatState.mode = 'order_confirm';
+
+        const subtotal = chatState.order.items.reduce((acc, i) => acc + i.price * i.qty, 0);
+        let fee = 0;
+        let feeLabel = "";
+
+        if (chatState.order.deliveryType === 'delivery') {
+          if (chatState.order.distanceZone === 'up3') {
+            if (subtotal > 150) {
+              fee = 0;
+              feeLabel = lang === 'en' ? "FREE (Promotion > R$ 150,00 up to 3 km)" : lang === 'es' ? "GRATIS (Promoción > R$ 150,00 hasta 3 km)" : "GRÁTIS (Promoção acima de R$ 150,00 até 3 km)";
+            } else {
+              fee = 6.00;
+              feeLabel = formatBRL(6.00);
+            }
+          } else {
+            fee = 10.00;
+            feeLabel = formatBRL(10.00);
+          }
+        }
+
+        const total = subtotal + fee;
+        const itemsList = chatState.order.items.map(i => `• ${i.qty}x ${i.name} — ${formatBRL(i.price * i.qty)}`).join("\n");
+
+        const summary = lang === 'en'
+          ? `**Order Summary — Patolinos Food**\n${itemsList}\n${chatState.order.notes ? `• Notes: ${chatState.order.notes}\n` : ''}• Type: ${chatState.order.deliveryType === 'delivery' ? `Delivery (${chatState.order.address})` : 'Counter Pickup'}\n${chatState.order.deliveryType === 'delivery' ? `• Delivery Fee: ${feeLabel}\n` : ''}• Payment: ${chatState.order.payment}\n• **Total: ${formatBRL(total)}**\n\nDo you confirm this order?`
+          : lang === 'es'
+          ? `**Resumen del Pedido — Patolinos Food**\n${itemsList}\n${chatState.order.notes ? `• Observaciones: ${chatState.order.notes}\n` : ''}• Modalidad: ${chatState.order.deliveryType === 'delivery' ? `Delivery (${chatState.order.address})` : 'Retiro en el local'}\n${chatState.order.deliveryType === 'delivery' ? `• Tarifa de entrega: ${feeLabel}\n` : ''}• Pago: ${chatState.order.payment}\n• **Total: ${formatBRL(total)}**\n\n¿Confirmas este pedido?`
+          : `**Resumo do Pedido — Patolinos Food**\n${itemsList}\n${chatState.order.notes ? `• Observações: ${chatState.order.notes}\n` : ''}• Modalidade: ${chatState.order.deliveryType === 'delivery' ? `Delivery (${chatState.order.address})` : 'Retirada no balcão'}\n${chatState.order.deliveryType === 'delivery' ? `• Taxa de entrega: ${feeLabel}\n` : ''}• Pagamento: ${chatState.order.payment}\n• **Total: ${formatBRL(total)}**\n\nVocê confirma este pedido?`;
+
+        return { text: summary };
+      }
+
+      if (chatState.mode === 'order_confirm') {
+        const subtotal = chatState.order.items.reduce((acc, i) => acc + i.price * i.qty, 0);
+        const fee = chatState.order.deliveryType === 'delivery'
+          ? (chatState.order.distanceZone === 'up3' ? (subtotal > 150 ? 0 : 6) : 10)
+          : 0;
+        const total = subtotal + fee;
+        const waText = `Olá Patolinos Food! Gostaria de confirmar meu pedido:\n` +
+          chatState.order.items.map(i => `- ${i.qty}x ${i.name} (${formatBRL(i.price * i.qty)})`).join("\n") +
+          (chatState.order.notes ? `\nObs: ${chatState.order.notes}` : "") +
+          `\nModalidade: ${chatState.order.deliveryType === 'delivery' ? `Delivery - ${chatState.order.address}` : 'Retirada no balcão'}` +
+          `\nPagamento: ${chatState.order.payment}\nTotal: ${formatBRL(total)}`;
+
+        chatState.mode = 'idle';
+        chatState.order = { items: [], notes: '', deliveryType: '', distanceZone: '', address: '', payment: '' };
+
+        return {
+          text: lang === 'en'
+            ? "Order confirmed! Click the button below to send your order directly to our official WhatsApp **(00) 91234-4444**:"
+            : lang === 'es'
+            ? "¡Pedido confirmado! Haz clic en el botón de abajo para enviarlo directamente a nuestro WhatsApp oficial **(00) 91234-4444**:"
+            : "Pedido confirmado! Clique no botão abaixo para enviar seu pedido diretamente para o nosso WhatsApp oficial **(00) 91234-4444**:",
+          whatsappSummary: waText
+        };
+      }
+
+      // =====================================================================
+      // FLUXO DE RESERVAS (Regra 7)
+      // =====================================================================
+      if (chatState.mode === 'res_people') {
+        const numMatch = rawText.match(/\b(\d+)\b/);
+        if (!numMatch) {
+          return {
+            text: lang === 'en' ? "How many people will be in your group? (We accept online reservations for **4 to 12 people**)"
+                : lang === 'es' ? "¿Para cuántas personas será la reserva? (Aceptamos reservas de **4 a 12 personas**)"
+                : "Para quantas pessoas será a reserva? (Aceitamos reservas de **4 a 12 pessoas**)"
+          };
+        }
+        const people = parseInt(numMatch[1], 10);
+        if (people > 12) {
+          chatState.mode = 'idle';
+          return {
+            text: lang === 'en'
+              ? "For groups of **more than 12 people** or events, I need to transfer you to a human attendant at Patolinos Food. You can also contact us directly via WhatsApp at **(00) 91234-4444**."
+              : lang === 'es'
+              ? "Para grupos de **más de 12 personas** o eventos, debo transferirte con un agente humano de Patolinos Food. También puedes escribirnos por WhatsApp al **(00) 91234-4444**."
+              : "Para **grupos acima de 12 pessoas** ou eventos, vou encaminhar seu atendimento para um atendente humano do Patolinos Food. Você também pode falar diretamente pelo WhatsApp **(00) 91234-4444**.",
+            whatsappSummary: `Olá Patolinos Food! Gostaria de solicitar uma reserva/evento para ${people} pessoas.`
+          };
+        }
+        if (people < 4) {
+          chatState.mode = 'idle';
+          return {
+            text: lang === 'en'
+              ? "According to our official policy, table reservations are accepted for groups of **4 to 12 people** (Tuesday to Friday at dinner and Sundays until 12:30 PM). For smaller groups, we seat guests on a first-come, first-served basis during opening hours!"
+              : lang === 'es'
+              ? "Según nuestras reglas oficiales, aceptamos reservas para grupos de **4 a 12 personas** (de martes a viernes en la cena y los domingos hasta las 12:30). Para grupos más pequeños, la atención es por orden de llegada en nuestro horario habitual."
+              : "De acordo com nossas regras oficiais, aceitamos reservas de mesa apenas para grupos de **4 a 12 pessoas** (terça a sexta no jantar e aos domingos até 12h30). Para grupos menores, o atendimento é por ordem de chegada em nosso horário de funcionamento!"
+          };
+        }
+
+        chatState.reservation.people = people;
+        chatState.mode = 'res_day';
+        return {
+          text: lang === 'en'
+            ? `Great, a table for **${people} people**! Which **day and time** would you like? (Available **Tuesday to Friday at dinner** from 18h30, or **Sundays** with arrival deadline at **12h30**)`
+            : lang === 'es'
+            ? `¡Perfecto, mesa para **${people} personas**! ¿Para qué **día y horario** deseas reservar? (Disponible de **martes a viernes en la cena** desde las 18h30, y **domingos** con horario límite de llegada a las **12h30**)`
+            : `Ótimo, mesa para **${people} pessoas**! Para qual **dia e horário** você gostaria? (Aceitamos de **terça a sexta no jantar** a partir das 18h30 e aos **domingos** com horário limite de chegada às **12h30**)`
+        };
+      }
+
+      if (chatState.mode === 'res_day') {
+        if (/(segunda|monday|lunes|sabado|sábado|saturday)/i.test(q)) {
+          return {
+            text: lang === 'en'
+              ? "We only accept table reservations **Tuesday to Friday at dinner** and **Sundays** (arrival deadline 12:30 PM). On Mondays we are closed, and on Saturdays we operate without reservations. Which valid day would you prefer?"
+              : lang === 'es'
+              ? "Solo aceptamos reservas de **martes a viernes en la cena** y los **domingos** (límite de llegada 12:30). Los lunes estamos cerrados y los sábados atendemos sin reserva. ¿Qué día válido prefieres?"
+              : "Aceitamos reservas apenas de **terça a sexta no jantar** e aos **domingos** (horário limite de chegada: 12h30). Às segundas somos fechados e aos sábados atendemos sem reserva. Qual dia válido você prefere?"
+          };
+        }
+        chatState.reservation.day = rawText.trim();
+        chatState.mode = 'res_name';
+        return {
+          text: lang === 'en'
+            ? "Please tell me the **full name** for the reservation. (Reminder: delay tolerance is **15 minutes**)"
+            : lang === 'es'
+            ? "Por favor, indícame el **nombre completo** para la reserva. (Recordatorio: la tolerancia de atraso es de **15 minutos**)"
+            : "Por favor, informe o **nome completo** responsável pela reserva. (Lembrete: a tolerância de atraso é de **15 minutos**)"
+        };
+      }
+
+      if (chatState.mode === 'res_name') {
+        chatState.reservation.name = rawText.trim();
+        const r = chatState.reservation;
+        const waRes = `Olá Patolinos Food! Gostaria de confirmar uma reserva:\n- Nome: ${r.name}\n- Grupo: ${r.people} pessoas\n- Dia/Horário: ${r.day}`;
+
+        chatState.mode = 'idle';
+        return {
+          text: lang === 'en'
+            ? `**Reservation Summary — Patolinos Food**\n• Name: **${r.name}**\n• Guests: **${r.people} people**\n• Day/Time: **${r.day}**\n• Tolerance: 15 minutes\n\nClick below to finalize directly via our official WhatsApp **(00) 91234-4444**:`
+            : lang === 'es'
+            ? `**Resumen de Reserva — Patolinos Food**\n• Nombre: **${r.name}**\n• Personas: **${r.people} personas**\n• Día/Horario: **${r.day}**\n• Tolerancia: 15 minutos\n\nHaz clic abajo para finalizar por nuestro WhatsApp oficial **(00) 91234-4444**:`
+            : `**Resumo da Reserva — Patolinos Food**\n• Responsável: **${r.name}**\n• Grupo: **${r.people} pessoas**\n• Dia/Horário: **${r.day}**\n• Tolerância de atraso: 15 minutos\n\nClique abaixo para enviar sua reserva ao nosso WhatsApp oficial **(00) 91234-4444**:`,
+          whatsappSummary: waRes
+        };
+      }
+
+      // =====================================================================
+      // CONSULTAS GERAIS NA BASE OFICIAL
+      // =====================================================================
+      if (/(fazer pedido|fazer um pedido|quero pedir|pedir|place an order|order food|want to order|hacer un pedido|hacer pedido|quiero pedir)/i.test(q)) {
+        const directItems = findMenuMatches(rawText);
+        if (directItems.length > 0) {
+          const qtyMatch = rawText.match(/\b(\d+)\b/);
+          const qty = qtyMatch ? parseInt(qtyMatch[1], 10) : 1;
+          const chosen = directItems[0];
+          chatState.order = { items: [{ name: chosen.name, qty, price: chosen.price }], notes: '', deliveryType: '', distanceZone: '', address: '', payment: '' };
+          chatState.mode = 'order_notes';
+          return {
+            text: lang === 'en'
+              ? `Great choice! Added **${qty}x ${chosen.name}** (${formatBRL(chosen.price * qty)}).\n\nWould you like to add **more items** or any **observations** (e.g., meat doneness, dietary restrictions)? If none, type **continue**.`
+              : lang === 'es'
+              ? `¡Excelente elección! Agregado **${qty}x ${chosen.name}** (${formatBRL(chosen.price * qty)}).\n\n¿Deseas agregar **más platos** o alguna **observación** (ej.: punto de la carne, restricciones)? Si no, escribe **continuar**.`
+              : `Ótima escolha! Adicionei **${qty}x ${chosen.name}** (${formatBRL(chosen.price * qty)}).\n\nDeseja adicionar **mais algum item** ou alguma **observação** (ex.: ponto da carne ou restrições)? Se não houver, digite **continuar**.`
+          };
+        }
+
+        chatState.order = { items: [], notes: '', deliveryType: '', distanceZone: '', address: '', payment: '' };
+        chatState.mode = 'order_item';
+        return {
+          text: lang === 'en'
+            ? "I'd love to help with your order! Which dish or drink from our menu would you like to order (and quantity)?"
+            : lang === 'es'
+            ? "¡Con gusto te ayudo con tu pedido! ¿Qué plato o bebida de nuestro menú te gustaría pedir (y cantidad)?"
+            : "Com certeza! Qual prato ou bebida do nosso cardápio você gostaria de pedir (e a quantidade)?"
+        };
+      }
+
+      if (/(reserva|reservar|book a table|reserve|table for)/i.test(q)) {
+        const numMatch = rawText.match(/\b(\d+)\b/);
+        if (numMatch) {
+          chatState.mode = 'res_people';
+          return generateAssistantResponse(rawText);
+        }
+        chatState.mode = 'res_people';
+        return {
+          text: lang === 'en'
+            ? "We accept table reservations for groups of **4 to 12 people** (Tuesday to Friday at dinner and Sundays until 12:30 PM, 15-min tolerance).\n\nFor **how many people** would you like to book?"
+            : lang === 'es'
+            ? "Aceptamos reservas de mesa para grupos de **4 a 12 personas** (martes a viernes en la cena y domingos hasta las 12:30, tolerancia de 15 min).\n\n¿Para **cuántas personas** deseas reservar?"
+            : "Aceitamos reservas de mesa para grupos de **4 a 12 pessoas** (terça a sexta no jantar e aos domingos até 12h30, com tolerância de 15 min).\n\nPara **quantas pessoas** será a reserva?"
+        };
+      }
+
+      if (/(alergia|alergico|alérgico|gluten|glúten|lactose|amendoim|frutos do mar|restricao|restrição|vegetariano|vegano|allergy|allergies|vegetarian|vegan|celiac|alergias)/i.test(q)) {
+        if (lang === 'en') {
+          return {
+            text: "We have **vegetarian** and **vegan** options marked on our menu:\n• *Risoto de Funghi Secchi (Vegetariano)* — R$ 58,00\n• *Nhoque de Batata ao Sugo (Vegetariano/Vegano)* — R$ 46,00\n• *Pão de Alho da Casa (4 unid.)* — R$ 22,00 & *Provolone à Milanesa* — R$ 42,00 (Vegetarian)\n\n⚠️ **Important:** Our kitchen handles **gluten, lactose, eggs, seafood, and peanuts**, so cross-contamination may occur. For severe allergies, please confirm directly with our team before completing your order."
+          };
+        }
+        if (lang === 'es') {
+          return {
+            text: "Contamos con opciones **vegetarianas** y **veganas** señalizadas en nuestro menú:\n• *Risoto de Funghi Secchi (Vegetariano)* — R$ 58,00\n• *Nhoque de Batata ao Sugo (Vegetariano/Vegano)* — R$ 46,00\n• *Pão de Alho da Casa (4 unid.)* — R$ 22,00 y *Provolone à Milanesa* — R$ 42,00 (Vegetarianos)\n\n⚠️ **Atención:** Nuestra cocina manipula **gluten, lactosa, huevos, mariscos y maní**, por lo que puede haber contaminación cruzada. En caso de alergia severa, confirma directamente con nuestro equipo antes de finalizar el pedido."
+          };
+        }
+        return {
+          text: "Temos opções **vegetarianas** e **veganas** sinalizadas no cardápio:\n• *Risoto de Funghi Secchi (Vegetariano)* — R$ 58,00\n• *Nhoque de Batata ao Sugo (Vegetariano/Vegano)* — R$ 46,00\n• *Pão de Alho da Casa (4 unid.)* — R$ 22,00 e *Provolone à Milanesa* — R$ 42,00 (Vegetarianos)\n\n⚠️ **Atenção:** Nossa cozinha manipula **glúten, lactose, ovos, frutos do mar e amendoim**. Pode haver contaminação cruzada, portanto não garantimos ausência total de traços. Em caso de alergia severa, confirme diretamente com nossa equipe antes de finalizar o pedido."
+        };
+      }
+
+      if (/(promocao|promoção|promocoes|promoções|desconto|gratis|grátis|promotion|discount|free delivery)/i.test(q)) {
+        if (lang === 'en') {
+          return {
+            text: "**Official Current Promotions at Patolinos Food:**\n1. **Almoço Executivo em Dobro (Tuesday & Wednesday):** When buying 2 executive dishes in the dining room, a non-alcoholic drink (water or canned soda) costs **R$ 4,00** each.\n2. **Free Delivery:** On orders over **R$ 150,00** within a **3 km** radius."
+          };
+        }
+        if (lang === 'es') {
+          return {
+            text: "**Promociones Oficiales Actuales de Patolinos Food:**\n1. **Almoço Executivo em Dobro (Martes y Miércoles):** En la compra de 2 platos ejecutivos en el salón, la bebida sin alcohol (agua o refresco en lata) cuesta **R$ 4,00** cada una.\n2. **Entrega Gratis:** En pedidos superiores a **R$ 150,00** dentro de un radio de **3 km**."
+          };
+        }
+        return {
+          text: "**Promoções Oficiais Atuais do Patolinos Food:**\n1. **Almoço Executivo em Dobro (Terça e Quarta):** Na compra de 2 pratos executivos no salão, a bebida não alcoólica (água ou refrigerante lata) sai por **R$ 4,00 cada**.\n2. **Entrega Grátis:** Em pedidos acima de **R$ 150,00** dentro do raio de **3 km**."
+        };
+      }
+
+      if (/(horario|horário|abre|fecha|funcionamento|endereco|endereço|onde fica|localizacao|localização|acessivel|acessível|hours|open|close|address|location|where|accessible|direccion|dirección|abierto|cerrado)/i.test(q)) {
+        if (lang === 'en') {
+          return {
+            text: "**Patolinos Food — Location & Hours:**\n📍 **Address:** Avenida das Acácias, 780 — Bairro Jardim Horizonte, Cidade Modelo - SP (Family-friendly, air-conditioned, and accessible with adapted entrance and restroom).\n\n🕒 **Opening Hours:**\n• **Monday:** Closed\n• **Tue to Thu:** 11:30–15:00 (lunch) | 18:30–22:30 (dinner & delivery)\n• **Fri & Sat:** 11:30–15:30 (lunch) | 18:30–23:30 (dinner & delivery)\n• **Sunday & Holidays:** 12:00–17:30 (lunch only)\n*(Delivery orders close 45 minutes before kitchen closing)*\n\n📱 WhatsApp: **(00) 91234-4444** | Instagram: **@patolinosfood.oficial**"
+          };
+        }
+        if (lang === 'es') {
+          return {
+            text: "**Patolinos Food — Ubicación y Horarios:**\n📍 **Dirección:** Avenida das Acácias, 780 — Bairro Jardim Horizonte, Cidade Modelo - SP (Ambiente familiar, climatizado y accesible con entrada y baño adaptados).\n\n🕒 **Horarios de Atención:**\n• **Lunes:** Cerrado\n• **Mar a Jue:** 11:30 a 15:00 (almuerzo) | 18:30 a 22:30 (cena y delivery)\n• **Vie y Sáb:** 11:30 a 15:30 (almuerzo) | 18:30 a 23:30 (cena y delivery)\n• **Domingos y Feriados:** 12:00 a 17:30 (solo almuerzo)\n*(Los pedidos de delivery cierran 45 minutos antes del cierre de la cocina)*\n\n📱 WhatsApp: **(00) 91234-4444** | Instagram: **@patolinosfood.oficial**"
+          };
+        }
+        return {
+          text: "**Patolinos Food — Endereço e Horários:**\n📍 **Endereço:** Avenida das Acácias, 780 — Bairro Jardim Horizonte, Cidade Modelo - SP (Ambiente familiar, climatizado e acessível, com entrada e banheiro adaptados).\n\n🕒 **Horários de Funcionamento:**\n• **Segunda-feira:** Fechado\n• **Terça a Quinta:** 11h30 às 15h00 (almoço) | 18h30 às 22h30 (jantar e delivery)\n• **Sexta e Sábado:** 11h30 às 15h30 (almoço) | 18h30 às 23h30 (jantar e delivery)\n• **Domingo e Feriados:** 12h00 às 17h30 (apenas almoço)\n*(Pedidos para delivery encerram 45 minutos antes do fechamento da cozinha)*\n\n📱 WhatsApp: **(00) 91234-4444** | Instagram: **@patolinosfood.oficial**"
+        };
+      }
+
+      if (/(delivery|taxa|entrega|raio|minimo|mínimo|retirada|balcao|balcão|fee|pickup|tarifa)/i.test(q)) {
+        if (lang === 'en') {
+          return {
+            text: "**Delivery & Counter Pickup:**\n🛵 **Delivery (up to 6 km via WhatsApp and apps):**\n• Delivery fee: **R$ 6,00** (up to 3 km) | **R$ 10,00** (3 to 6 km)\n• Average time: **35 to 55 minutes**\n• Minimum order: **R$ 35,00** (closes 45 min before kitchen closing)\n\n🛍️ **Counter Pickup:** Free of charge during all opening hours (average prep time: **20 to 30 minutes**)."
+          };
+        }
+        if (lang === 'es') {
+          return {
+            text: "**Delivery y Retiro en el Local:**\n🛵 **Delivery (hasta 6 km por WhatsApp y aplicaciones):**\n• Tarifa de entrega: **R$ 6,00** (hasta 3 km) | **R$ 10,00** (de 3 a 6 km)\n• Tiempo promedio: **35 a 55 minutos**\n• Pedido mínimo: **R$ 35,00** (cierra 45 min antes del cierre de la cocina)\n\n🛍️ **Retiro en el local:** Sin costo durante todo el horario de atención (preparación promedio de **20 a 30 minutos**)."
+          };
+        }
+        return {
+          text: "**Delivery e Retirada no Balcão:**\n🛵 **Delivery (pelo WhatsApp e aplicativos até 6 km):**\n• Taxa de entrega: **R$ 6,00** (até 3 km) | **R$ 10,00** (de 3 a 6 km)\n• Tempo médio: **35 a 55 minutos**\n• Pedido mínimo: **R$ 35,00** (encerra 45 min antes do fechamento da cozinha)\n\n🛍️ **Retirada no balcão:** Disponível sem taxa em todo o horário de funcionamento (preparo médio de **20 a 30 minutos**)."
+        };
+      }
+
+      if (/(pagamento|pagar|cartao|cartão|pix|vale|alelo|sodexo|ticket|vr|payment|card|cash|pago|tarjeta|efectivo)/i.test(q)) {
+        if (lang === 'en') {
+          return {
+            text: "**Accepted Payment Methods:**\n• **In-person:** Pix, cash, debit card, credit card (Visa, Mastercard, Elo, Amex), and meal vouchers (Alelo, Sodexo/Pluxee, VR, Ticket).\n• **Delivery:** Pix (in advance), credit/debit card upon delivery, or cash (please let us know if you need change)."
+          };
+        }
+        if (lang === 'es') {
+          return {
+            text: "**Formas de Pago Aceptadas:**\n• **Presencial:** Pix, efectivo, tarjeta de débito, crédito (Visa, Mastercard, Elo, Amex) y vales de comida (Alelo, Sodexo/Pluxee, VR, Ticket).\n• **Delivery:** Pix (anticipado), tarjeta de crédito/débito en la entrega o efectivo (indicar si necesitas cambio)."
+          };
+        }
+        return {
+          text: "**Formas de Pagamento:**\n• **Presencial:** Pix, dinheiro, cartão de débito, crédito (Visa, Mastercard, Elo, Amex) e vales-refeição (Alelo, Sodexo/Pluxee, VR, Ticket).\n• **Delivery:** Pix (antecipado), cartão de crédito/débito na entrega ou dinheiro (informar se precisar de troco)."
+        };
+      }
+
+      const itemMatches = findMenuMatches(rawText);
+      if (itemMatches.length > 0) {
+        const list = itemMatches.map(i => `• **${i.name}** — **${formatBRL(i.price)}**\n  _${i.desc}_`).join("\n\n");
+        if (lang === 'en') {
+          return { text: `Here are the details from our official menu:\n\n${list}\n\nWould you like to order any of these items?` };
+        }
+        if (lang === 'es') {
+          return { text: `Aquí tienes los detalles de nuestro menú oficial:\n\n${list}\n\n¿Te gustaría pedir alguno de estos platos?` };
+        }
+        return { text: `Aqui estão os detalhes do nosso cardápio oficial:\n\n${list}\n\nGostaria de pedir algum desses itens?` };
+      }
+
+      if (/(cardapio|cardápio|menu|carta|pratos|bebidas|sobremesas|entradas|executivos|massas|dishes|drinks|desserts|postres)/i.test(q)) {
+        if (lang === 'en') {
+          return {
+            text: "**Patolinos Food Official Menu:**\n\n" +
+              "**Entradas e Porções:** Pão de Alho da Casa (4 unid.) (R$ 22,00) | Bolinho de Costela (8 unid.) (R$ 38,00) | Isca de Filé Mignon com Fritas (R$ 68,00) | Provolone à Milanesa (R$ 42,00)\n\n" +
+              "**Pratos Executivos (Tue–Fri lunch):** Contrafilé Grelhado (R$ 44,00) | Filé de Frango à Parmegiana (R$ 42,00) | Picadinho da Casa (R$ 48,00) | Filé de Tilápia Grelhado (R$ 46,00)\n\n" +
+              "**Pratos Principais:** Filé Mignon à Parmegiana (2 pessoas) (R$ 118,00) | Picanha na Chapa (2 pessoas) (R$ 138,00) | Strogonoff de Filé Mignon (Individual) (R$ 56,00) | Salmão Grelhado ao Molho de Maracujá (Individual) (R$ 68,00)\n\n" +
+              "**Massas & Vegetarianos:** Fettuccine ao Molho Branco com Frango Grelhado (R$ 49,00) | Lasanha à Bolonhesa Gratinada (R$ 52,00) | Risoto de Funghi Secchi (Vegetariano) (R$ 58,00) | Nhoque de Batata ao Sugo (Vegetariano/Vegano) (R$ 46,00)\n\n" +
+              "**Sobremesas:** Pudim de Leite Condensado da Casa (R$ 18,00) | Petit Gâteau com Sorvete de Creme (R$ 26,00) | Mousse de Maracujá (R$ 16,00)\n\n" +
+              "**Bebidas:** Água Mineral (R$ 6,00) | Refrigerante Lata (R$ 7,00) | Suco Natural (R$ 12,00) | Chopp Pilsen (R$ 11,00) | Cerveja Long Neck (R$ 14,00) | Caipirinha de Limão (R$ 24,00)"
+          };
+        }
+        if (lang === 'es') {
+          return {
+            text: "**Menú Oficial de Patolinos Food:**\n\n" +
+              "**Entradas e Porções:** Pão de Alho da Casa (4 unid.) (R$ 22,00) | Bolinho de Costela (8 unid.) (R$ 38,00) | Isca de Filé Mignon com Fritas (R$ 68,00) | Provolone à Milanesa (R$ 42,00)\n\n" +
+              "**Pratos Executivos (Mar–Vie almuerzo):** Contrafilé Grelhado (R$ 44,00) | Filé de Frango à Parmegiana (R$ 42,00) | Picadinho da Casa (R$ 48,00) | Filé de Tilápia Grelhado (R$ 46,00)\n\n" +
+              "**Pratos Principais:** Filé Mignon à Parmegiana (2 pessoas) (R$ 118,00) | Picanha na Chapa (2 pessoas) (R$ 138,00) | Strogonoff de Filé Mignon (Individual) (R$ 56,00) | Salmão Grelhado ao Molho de Maracujá (Individual) (R$ 68,00)\n\n" +
+              "**Massas & Vegetarianos:** Fettuccine ao Molho Branco com Frango Grelhado (R$ 49,00) | Lasanha à Bolonhesa Gratinada (R$ 52,00) | Risoto de Funghi Secchi (Vegetariano) (R$ 58,00) | Nhoque de Batata ao Sugo (Vegetariano/Vegano) (R$ 46,00)\n\n" +
+              "**Sobremesas:** Pudim de Leite Condensado da Casa (R$ 18,00) | Petit Gâteau com Sorvete de Creme (R$ 26,00) | Mousse de Maracujá (R$ 16,00)\n\n" +
+              "**Bebidas:** Água Mineral (R$ 6,00) | Refrigerante Lata (R$ 7,00) | Suco Natural (R$ 12,00) | Chopp Pilsen (R$ 11,00) | Cerveja Long Neck (R$ 14,00) | Caipirinha de Limão (R$ 24,00)"
+          };
+        }
+        return {
+          text: "**Cardápio Oficial — Patolinos Food:**\n\n" +
+            "**Entradas e Porções:** Pão de Alho da Casa (4 unid.) (R$ 22,00) | Bolinho de Costela (8 unid.) (R$ 38,00) | Isca de Filé Mignon com Fritas (R$ 68,00) | Provolone à Milanesa (R$ 42,00)\n\n" +
+            "**Pratos Executivos (Ter–Sex almoço):** Contrafilé Grelhado (R$ 44,00) | Filé de Frango à Parmegiana (R$ 42,00) | Picadinho da Casa (R$ 48,00) | Filé de Tilápia Grelhado (R$ 46,00)\n\n" +
+            "**Pratos Principais:** Filé Mignon à Parmegiana (2 pessoas) (R$ 118,00) | Picanha na Chapa (2 pessoas) (R$ 138,00) | Strogonoff de Filé Mignon (Individual) (R$ 56,00) | Salmão Grelhado ao Molho de Maracujá (Individual) (R$ 68,00)\n\n" +
+            "**Massas e Vegetarianos:** Fettuccine ao Molho Branco com Frango Grelhado (R$ 49,00) | Lasanha à Bolonhesa Gratinada (R$ 52,00) | Risoto de Funghi Secchi (Vegetariano) (R$ 58,00) | Nhoque de Batata ao Sugo (Vegetariano/Vegano) (R$ 46,00)\n\n" +
+            "**Sobremesas:** Pudim de Leite Condensado da Casa (R$ 18,00) | Petit Gâteau com Sorvete de Creme (R$ 26,00) | Mousse de Maracujá (R$ 16,00)\n\n" +
+            "**Bebidas:** Água Mineral (R$ 6,00) | Refrigerante Lata (R$ 7,00) | Suco Natural (R$ 12,00) | Chopp Pilsen (R$ 11,00) | Cerveja Long Neck (R$ 14,00) | Caipirinha de Limão (R$ 24,00)"
+        };
+      }
+
+      if (/^(oi|ola|olá|bom dia|boa tarde|boa noite|hello|hi|hey|hola|buenos dias|buenas tardes|buenas noches)[!.?]*$/i.test(rawText.trim())) {
+        return { text: TEXTS[lang].welcome };
+      }
+
+      // Regra 2 e 6: Qualquer dado não presente na base oficial
+      return {
+        text: TEXTS[lang].notFound,
+        whatsappSummary: `Olá Patolinos Food! Preciso de atendimento humano para a seguinte dúvida: "${rawText}"`
+      };
+    }
+
+    function handleUserInput(text) {
+      if (!text || !text.trim()) return;
+      addUserMessage(text);
+
+      setTimeout(() => {
+        const reply = generateAssistantResponse(text);
+        addBotMessage(reply.text, reply.whatsappSummary || null);
+      }, 260);
+    }
+
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const val = input.value;
+      input.value = "";
+      handleUserInput(val);
+    });
+
+    // Atualiza dinamicamente o card "HOJE" com o horário exato do dia da semana (mantendo Sábado como fallback)
+    function updateTodayCard() {
+      const day = new Date().getDay(); // 0 = Dom, 1 = Seg, ..., 6 = Sáb
+      const map = {
+        0: "Domingo: 12h00 às 17h30 (apenas almoço)",
+        1: "Segunda-feira: Fechado",
+        2: "Terça-feira: 11h30 às 15h00 e 18h30 às 22h30",
+        3: "Quarta-feira: 11h30 às 15h00 e 18h30 às 22h30",
+        4: "Quinta-feira: 11h30 às 15h00 e 18h30 às 22h30",
+        5: "Sexta-feira: 11h30 às 15h30 e 18h30 às 23h30",
+        6: "Sábado: 11h30 às 15h30 e 18h30 às 23h30"
+      };
+      const el = document.getElementById("today-hours-text");
+      if (el && map[day]) {
+        el.textContent = map[day];
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateTodayCard();
+      renderMenuTabs();
+      selectCategory("Todos");
+      setChatLanguage("pt", false);
+    });
+  </script>
+</body>
+</html>
