@@ -40,42 +40,16 @@
       font-family: 'Inter', sans-serif;
     }
 
-    /* Imagem Hero usando a fachada iluminada enviada (image_b52f04.jpg) */
+    /* Imagem Hero usando a fachada iluminada hospedada no GitHub */
     .hero-facade {
       background-color: #161a14;
       background-image:
         linear-gradient(180deg, rgba(16, 20, 14, 0.72) 0%, rgba(16, 20, 14, 0.38) 45%, rgba(16, 20, 14, 0.76) 100%),
         linear-gradient(90deg, rgba(14, 18, 13, 0.84) 0%, rgba(14, 18, 13, 0.50) 55%, rgba(14, 18, 13, 0.22) 100%),
-        url('image_b52f04.jpg'),
+        url('https://github.com/user-attachments/assets/3df608e4-67bf-4d9c-a7b9-447e2374e737'),
         url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=85');
       background-size: cover;
       background-position: center 40%;
-    }
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #f4f0e8;
-      color: #181c16;
-      font-family: 'Inter', sans-serif;
-    }
-
-    /* Imagem Hero idêntica à arquitetura noturna iluminada da referência */
-    .hero-facade {
-      background-color: #161a14;
-      background-image:
-        linear-gradient(180deg, rgba(16, 20, 14, 0.72) 0%, rgba(16, 20, 14, 0.42) 45%, rgba(16, 20, 14, 0.78) 100%),
-        linear-gradient(90deg, rgba(14, 18, 13, 0.84) 0%, rgba(14, 18, 13, 0.55) 55%, rgba(14, 18, 13, 0.25) 100%),
-        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=85');
-      background-size: cover;
-      background-position: center 35%;
     }
 
     /* Scrollbar discreta */
@@ -113,124 +87,103 @@
 <body class="antialiased selection:bg-brand-gold selection:text-brand-dark">
 
   <!-- ===================================================================== -->
-  <!-- SEÇÃO HERO + HEADER TRANSPARENTE SOBREPOSTO (IDÊNTICOS À IMAGEM)      -->
+  <!-- HERO / TOPO COM FACHADA ILUMINADA                                     -->
   <!-- ===================================================================== -->
-  <div id="topo" class="hero-facade relative text-white">
-    <!-- Barra de Navegação Superior -->
-    <header class="w-full">
-      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 h-20 sm:h-24 flex items-center justify-between">
-        <!-- Logo à esquerda -->
-        <a href="#topo" class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#fcfaf6] hover:text-brand-gold transition">
-          Patolinos Food
-        </a>
+  <header id="topo" class="hero-facade relative text-white">
+    <nav class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-6 pb-4 flex items-center justify-between">
+      <a href="#topo" class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-white">
+        Patolinos Food
+      </a>
 
-        <!-- Links horizontais à direita -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-normal text-[#fcfaf6]/95">
-          <a href="#cardapio" class="hover:text-brand-gold transition">Cardápio</a>
-          <a href="#horarios" class="hover:text-brand-gold transition">Horários</a>
-          <a href="#pedidos" class="hover:text-brand-gold transition">Delivery e reservas</a>
-          <a href="#contato" class="hover:text-brand-gold transition">Contato</a>
-        </nav>
-
-        <!-- Botão menu mobile -->
-        <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-[#f4f0e8]/90">
+        <a href="#cardapio" class="hover:text-brand-gold transition">Cardápio</a>
+        <a href="#horarios" class="hover:text-brand-gold transition">Horários</a>
+        <a href="#pedidos" class="hover:text-brand-gold transition">Delivery e reservas</a>
+        <a href="#contato" class="hover:text-brand-gold transition">Contato</a>
       </div>
 
-      <!-- Menu Mobile Expansível -->
-      <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 backdrop-blur-md border-y border-white/10 px-6 py-4 space-y-2.5">
-        <a href="#cardapio" class="block py-1.5 text-sm text-[#fcfaf6] hover:text-brand-gold">Cardápio</a>
-        <a href="#horarios" class="block py-1.5 text-sm text-[#fcfaf6] hover:text-brand-gold">Horários</a>
-        <a href="#pedidos" class="block py-1.5 text-sm text-[#fcfaf6] hover:text-brand-gold">Delivery e reservas</a>
-        <a href="#contato" class="block py-1.5 text-sm text-[#fcfaf6] hover:text-brand-gold">Contato</a>
-      </div>
-    </header>
+      <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden mx-6 mb-4 rounded-2xl bg-brand-dark/95 backdrop-blur-md border border-white/15 p-4 space-y-2 text-sm">
+      <a href="#cardapio" class="block px-3 py-2 rounded-xl hover:bg-white/10">Cardápio</a>
+      <a href="#horarios" class="block px-3 py-2 rounded-xl hover:bg-white/10">Horários</a>
+      <a href="#pedidos" class="block px-3 py-2 rounded-xl hover:bg-white/10">Delivery e reservas</a>
+      <a href="#contato" class="block px-3 py-2 rounded-xl hover:bg-white/10">Contato</a>
+    </div>
 
     <!-- Conteúdo Principal do Hero -->
-    <section class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-16 pb-24 sm:pt-28 sm:pb-32 lg:pt-36 lg:pb-36">
-      <div class="max-w-[620px]">
-        <h1 class="font-serif text-5xl sm:text-6xl lg:text-[68px] font-bold text-white tracking-tight leading-[1.06] drop-shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-14 pb-24 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
+      <div class="max-w-2xl">
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-tight text-white leading-[1.08]">
           Patolinos Food
         </h1>
-        <p class="mt-5 text-base sm:text-xl text-[#f4f0e8]/95 leading-relaxed font-normal max-w-[540px]">
+        <p class="mt-4 text-base sm:text-lg text-[#f4f0e8]/95 leading-relaxed font-normal max-w-xl">
           Restaurante brasileiro tradicional e contemporâneo. Carnes, massas, pratos executivos e porções para compartilhar.
         </p>
 
-        <!-- Dois botões lado a lado idênticos à imagem -->
         <div class="mt-8 flex flex-wrap items-center gap-3.5">
-          <a href="#cardapio" class="px-6 py-3 rounded-full bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold text-sm sm:text-[15px] transition shadow-md">
+          <a href="#cardapio" class="px-6 py-3 rounded-full bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold text-sm shadow-lg transition">
             Ver cardápio
           </a>
-          <a href="#pedidos" class="px-6 py-3 rounded-full bg-[#181c16]/80 hover:bg-[#181c16] text-[#fcfaf6] border border-white/25 font-medium text-sm sm:text-[15px] transition backdrop-blur-sm">
+          <a href="#pedidos" class="px-6 py-3 rounded-full bg-[#181c16]/75 hover:bg-[#181c16] text-white border border-white/25 backdrop-blur-md font-medium text-sm transition">
             Delivery e reservas
           </a>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </header>
 
   <!-- ===================================================================== -->
-  <!-- FAIXA DE 3 CARDS BRANCOS LOGO ABAIXO DO HERO (IDÊNTICA À IMAGEM)       -->
+  <!-- 3 CARDS INFORMATIVOS SOBREPOSTOS (HOJE / ENDEREÇO / DELIVERY)         -->
   <!-- ===================================================================== -->
-  <section class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-8 pb-6">
+  <section class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 -mt-12 sm:-mt-14 relative z-10">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       <!-- Card 1: HOJE -->
-      <div class="rounded-[14px] bg-brand-card border border-brand-border p-6 shadow-[0_2px_10px_rgba(24,28,22,0.04)] flex flex-col justify-between">
-        <div>
-          <span id="today-label" class="block text-[11px] font-bold tracking-[0.12em] uppercase text-brand-goldText mb-2">
-            HOJE
-          </span>
-          <p id="today-hours-text" class="text-[15px] sm:text-base text-brand-dark font-medium leading-snug">
-            Sábado: 11h30 às 15h30 e 18h30 às 23h30
-          </p>
-        </div>
-        <a href="#horarios" class="mt-3 inline-block text-xs font-medium text-brand-goldText hover:underline">
-          Ver horários da semana →
-        </a>
+      <div class="rounded-[18px] bg-brand-card border border-brand-border p-6 sm:p-7 shadow-[0_8px_24px_rgba(24,28,22,0.06)]">
+        <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-goldText">
+          HOJE
+        </span>
+        <p id="today-hours-text" class="mt-2.5 text-sm sm:text-[15px] font-medium text-brand-dark leading-relaxed">
+          Sábado: 11h30 às 15h30 e 18h30 às 23h30
+        </p>
       </div>
 
       <!-- Card 2: ENDEREÇO -->
-      <div class="rounded-[14px] bg-brand-card border border-brand-border p-6 shadow-[0_2px_10px_rgba(24,28,22,0.04)] flex flex-col justify-between">
-        <div>
-          <span class="block text-[11px] font-bold tracking-[0.12em] uppercase text-brand-goldText mb-2">
-            ENDEREÇO
-          </span>
-          <p class="text-[15px] sm:text-base text-brand-dark font-medium leading-snug">
-            Avenida das Acácias, 780 — Bairro Jardim Horizonte, Cidade Modelo - SP
-          </p>
-        </div>
-        <span class="mt-3 block text-xs text-brand-muted">
-          Ambiente familiar, climatizado e acessível
+      <div class="rounded-[18px] bg-brand-card border border-brand-border p-6 sm:p-7 shadow-[0_8px_24px_rgba(24,28,22,0.06)]">
+        <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-goldText">
+          ENDEREÇO
         </span>
+        <p class="mt-2.5 text-sm sm:text-[15px] font-medium text-brand-dark leading-relaxed">
+          Avenida das Acácias, 780<br/>
+          Jardim Horizonte, Cidade Modelo - SP
+        </p>
       </div>
 
       <!-- Card 3: DELIVERY -->
-      <div class="rounded-[14px] bg-brand-card border border-brand-border p-6 shadow-[0_2px_10px_rgba(24,28,22,0.04)] flex flex-col justify-between">
-        <div>
-          <span class="block text-[11px] font-bold tracking-[0.12em] uppercase text-brand-goldText mb-2">
-            DELIVERY
-          </span>
-          <p class="text-[15px] sm:text-base text-brand-dark font-medium leading-snug">
-            Pelo WhatsApp e aplicativos, até 6 km
-          </p>
-        </div>
-        <button onclick="openChatWithPrompt('Quero fazer um pedido')" class="mt-3 text-left text-xs font-medium text-brand-goldText hover:underline cursor-pointer">
-          Pedir pelo assistente oficial →
-        </button>
+      <div class="rounded-[18px] bg-brand-card border border-brand-border p-6 sm:p-7 shadow-[0_8px_24px_rgba(24,28,22,0.06)]">
+        <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-goldText">
+          DELIVERY
+        </span>
+        <p class="mt-2.5 text-sm sm:text-[15px] font-medium text-brand-dark leading-relaxed">
+          Pelo WhatsApp e aplicativos, até 6 km
+        </p>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- BANNER LARGO DO SALÃO INTERNO ILUMINADO (image_b52f22.jpg)            -->
+  <!-- BANNER LARGO DO SALÃO INTERNO ILUMINADO                             -->
   <!-- ===================================================================== -->
   <section class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-6">
     <div class="relative rounded-[22px] overflow-hidden bg-brand-dark border border-brand-border shadow-md h-[320px] sm:h-[420px] lg:h-[470px]">
       <img
-        src="image_b52f22.jpg"
+        src="https://github.com/user-attachments/assets/858b491b-d71c-486e-b057-deed67e74618"
         alt="Salão contemporâneo iluminado do Patolinos Food"
         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85';"
         class="w-full h-full object-cover object-center"
