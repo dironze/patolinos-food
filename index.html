@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Patolinos Food — Restaurante Brasileiro Tradicional e Contemporâneo</title>
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -40,26 +42,27 @@
       font-family: 'Inter', sans-serif;
     }
 
-    .hero-facade {
-      background-color: #161a14;
+    .hero-bg {
+      background-color: #181c16;
       background-image:
-        linear-gradient(180deg, rgba(16, 20, 14, 0.72) 0%, rgba(16, 20, 14, 0.38) 45%, rgba(16, 20, 14, 0.76) 100%),
-        linear-gradient(90deg, rgba(14, 18, 13, 0.84) 0%, rgba(14, 18, 13, 0.50) 55%, rgba(14, 18, 13, 0.22) 100%),
-        url('https://github.com/user-attachments/assets/3df608e4-67bf-4d9c-a7b9-447e2374e737'),
+        linear-gradient(180deg, rgba(24, 28, 22, 0.72) 0%, rgba(24, 28, 22, 0.44) 48%, rgba(24, 28, 22, 0.88) 100%),
+        linear-gradient(90deg, rgba(24, 28, 22, 0.88) 0%, rgba(24, 28, 22, 0.56) 55%, rgba(24, 28, 22, 0.22) 100%),
         url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=85');
       background-size: cover;
-      background-position: center 40%;
+      background-position: center;
     }
 
+    /* Barra de rolagem sutil */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f4f0e8; }
     ::-webkit-scrollbar-thumb { background: #cfc7b6; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #8c6f24; }
 
+    /* Animação do botão flutuante do assistente */
     @keyframes pulse-ring {
-      0% { transform: scale(0.95); opacity: 0.65; }
-      70% { transform: scale(1.25); opacity: 0; }
-      100% { transform: scale(1.25); opacity: 0; }
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.28); opacity: 0; }
     }
     .chat-pulse::before {
       content: '';
@@ -70,52 +73,81 @@
       animation: pulse-ring 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
       z-index: -1;
     }
+
+    /* Transição do carrinho lateral */
+    .drawer-transition {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-brand-gold selection:text-brand-dark">
 
-  <!-- HERO / TOPO -->
-  <header id="topo" class="hero-facade relative text-white">
-    <nav class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-6 pb-4 flex items-center justify-between">
-      <a href="#topo" class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-white">
-        Patolinos Food
+  <!-- MENU DE NAVEGAÇÃO FIXO / RESPONSIVO -->
+  <nav class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-white/10 text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-[72px] flex items-center justify-between">
+      <a href="#topo" class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-brand-gold text-brand-dark flex items-center justify-center text-sm font-bold shrink-0">P</span>
+        <span>Patolinos Food</span>
       </a>
 
-      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-[#f4f0e8]/90">
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-brand-cream/90">
         <a href="#cardapio" class="hover:text-brand-gold transition">Cardápio</a>
+        <a href="#salao" class="hover:text-brand-gold transition">Nosso Salão</a>
         <a href="#horarios" class="hover:text-brand-gold transition">Horários</a>
-        <a href="#pedidos" class="hover:text-brand-gold transition">Delivery e reservas</a>
+        <a href="#atendimento" class="hover:text-brand-gold transition">Delivery e reservas</a>
         <a href="#contato" class="hover:text-brand-gold transition">Contato</a>
       </div>
 
-      <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition cursor-pointer">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
-    </nav>
+      <div class="flex items-center gap-2.5">
+        <button
+          onclick="toggleCart(true)"
+          aria-label="Abrir carrinho"
+          class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-brand-olive hover:bg-brand-gold hover:text-brand-dark border border-brand-gold/40 text-sm font-semibold text-brand-cream transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden sm:inline">Pedido</span>
+          <span id="cart-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-brand-gold text-brand-dark text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
 
-    <div id="mobile-menu" class="hidden md:hidden mx-6 mb-4 rounded-2xl bg-brand-dark/95 backdrop-blur-md border border-white/15 p-4 space-y-2 text-sm">
-      <a href="#cardapio" class="block px-3 py-2 rounded-xl hover:bg-white/10">Cardápio</a>
-      <a href="#horarios" class="block px-3 py-2 rounded-xl hover:bg-white/10">Horários</a>
-      <a href="#pedidos" class="block px-3 py-2 rounded-xl hover:bg-white/10">Delivery e reservas</a>
-      <a href="#contato" class="block px-3 py-2 rounded-xl hover:bg-white/10">Contato</a>
+        <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2 rounded-xl text-white hover:bg-white/10 transition cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-14 pb-24 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-olive border-t border-white/10 px-5 py-4 space-y-1.5 text-sm font-medium">
+      <a href="#cardapio" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">Cardápio</a>
+      <a href="#salao" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">Nosso Salão</a>
+      <a href="#horarios" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">Horários e Promoções</a>
+      <a href="#atendimento" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">Delivery e reservas</a>
+      <a href="#contato" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">Contato</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="topo" class="hero-bg relative text-white min-h-[76vh] sm:min-h-[80vh] flex items-center">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 w-full">
       <div class="max-w-2xl">
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-tight text-white leading-[1.08]">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-gold/20 border border-brand-gold/40 text-brand-gold text-[11px] font-bold uppercase tracking-[0.16em] mb-5">
+          Restaurante Brasileiro • Tradicional e Contemporâneo
+        </span>
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-[68px] font-bold tracking-tight leading-[1.06]">
           Patolinos Food
         </h1>
-        <p class="mt-4 text-base sm:text-lg text-[#f4f0e8]/95 leading-relaxed font-normal max-w-xl">
-          Restaurante brasileiro tradicional e contemporâneo. Carnes, massas, pratos executivos e porções para compartilhar.
+        <p class="mt-5 text-base sm:text-lg text-brand-cream/90 leading-relaxed max-w-xl font-light">
+          Restaurante brasileiro tradicional e contemporâneo, focado em carnes, massas, pratos executivos e porções para compartilhar.
         </p>
 
-        <div class="mt-8 flex flex-wrap items-center gap-3.5">
-          <a href="#cardapio" class="px-6 py-3 rounded-full bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold text-sm shadow-lg transition">
+        <div class="mt-9 flex flex-wrap items-center gap-3.5">
+          <a href="#cardapio" class="px-7 py-3.5 rounded-full bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold text-sm shadow-lg transition">
             Ver cardápio
           </a>
-          <a href="#pedidos" class="px-6 py-3 rounded-full bg-[#181c16]/75 hover:bg-[#181c16] text-white border border-white/25 backdrop-blur-md font-medium text-sm transition">
+          <a href="#atendimento" class="px-7 py-3.5 rounded-full bg-brand-dark/70 hover:bg-brand-dark text-white border border-white/30 backdrop-blur-md font-medium text-sm transition">
             Delivery e reservas
           </a>
         </div>
@@ -123,135 +155,152 @@
     </div>
   </header>
 
-  <!-- 3 CARDS INFORMATIVOS -->
-  <section class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 -mt-12 sm:-mt-14 relative z-10">
+  <!-- 3 CARDS SOBREPOSTOS AO HERO -->
+  <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 -mt-14 relative z-10">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div class="rounded-[18px] bg-brand-card border border-brand-border p-6 sm:p-7 shadow-[0_8px_24px_rgba(24,28,22,0.06)]">
+      <div class="rounded-2xl bg-brand-card border border-brand-border p-6 shadow-[0_10px_28px_rgba(24,28,22,0.08)]">
         <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-goldText">HOJE</span>
-        <p id="today-hours-text" class="mt-2.5 text-sm sm:text-[15px] font-medium text-brand-dark leading-relaxed">
-          Sábado: 11h30 às 15h30 e 18h30 às 23h30
-        </p>
+        <p id="today-hours-text" class="mt-2 text-sm sm:text-[15px] font-medium text-brand-dark leading-relaxed"></p>
       </div>
 
-      <div class="rounded-[18px] bg-brand-card border border-brand-border p-6 sm:p-7 shadow-[0_8px_24px_rgba(24,28,22,0.06)]">
+      <div class="rounded-2xl bg-brand-card border border-brand-border p-6 shadow-[0_10px_28px_rgba(24,28,22,0.08)]">
         <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-goldText">ENDEREÇO</span>
-        <p class="mt-2.5 text-sm sm:text-[15px] font-medium text-brand-dark leading-relaxed">
-          Avenida das Acácias, 780<br/>
-          Jardim Horizonte, Cidade Modelo - SP
+        <p class="mt-2 text-sm sm:text-[15px] font-medium text-brand-dark leading-relaxed">
+          Avenida das Acácias, 780 — Bairro Jardim Horizonte<br/>
+          Cidade Modelo - SP
         </p>
       </div>
 
-      <div class="rounded-[18px] bg-brand-card border border-brand-border p-6 sm:p-7 shadow-[0_8px_24px_rgba(24,28,22,0.06)]">
+      <div class="rounded-2xl bg-brand-card border border-brand-border p-6 shadow-[0_10px_28px_rgba(24,28,22,0.08)]">
         <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-goldText">DELIVERY</span>
-        <p class="mt-2.5 text-sm sm:text-[15px] font-medium text-brand-dark leading-relaxed">
-          Pelo WhatsApp e aplicativos, até 6 km
+        <p class="mt-2 text-sm sm:text-[15px] font-medium text-brand-dark leading-relaxed">
+          Pelo WhatsApp e aplicativos até 6 km<br/>
+          <span class="text-xs text-brand-muted font-normal">Entrega grátis acima de R$ 150,00 (até 3 km)</span>
         </p>
       </div>
     </div>
   </section>
 
-  <!-- BANNER DO SALÃO -->
-  <section class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-6">
-    <div class="relative rounded-[22px] overflow-hidden bg-brand-dark border border-brand-border shadow-md h-[320px] sm:h-[420px] lg:h-[470px]">
+  <!-- DESTAQUE DO SALÃO -->
+  <section id="salao" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-14 pb-8">
+    <div class="relative rounded-3xl overflow-hidden bg-brand-dark border border-brand-border shadow-md h-[320px] sm:h-[400px] lg:h-[450px]">
       <img
-        src="https://github.com/user-attachments/assets/858b491b-d71c-486e-b057-deed67e74618"
-        alt="Salão contemporâneo iluminado do Patolinos Food"
-        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85';"
+        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85"
+        alt="Salão interno do Patolinos Food"
+        onerror="this.onerror=null;this.src='https://placehold.co/1600x700/181c16/d9b95b?text=Patolinos+Food+Sal%C3%A3o';"
         class="w-full h-full object-cover object-center"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#161a14]/90 via-[#161a14]/30 to-transparent"></div>
-      <div class="absolute bottom-0 inset-x-0 p-6 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 text-white">
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/95 via-brand-dark/40 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-6 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5 text-white">
         <div class="max-w-2xl">
-          <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-gold">NOSSO SALÃO</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1 leading-tight">
+          <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-brand-gold">NOSSO SALÃO</span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold mt-1.5 leading-tight">
             Ambiente familiar, climatizado e acessível
           </h2>
-          <p class="text-xs sm:text-sm text-[#f4f0e8]/90 mt-2 leading-relaxed">
-            Salão acolhedor com entrada e banheiro adaptados, ideal para almoços executivos, jantares especiais e porções para compartilhar.
+          <p class="text-xs sm:text-sm text-brand-cream/90 mt-2.5 leading-relaxed">
+            Salão familiar, climatizado e acessível, com entrada e banheiro adaptados.
           </p>
         </div>
         <div class="flex flex-wrap gap-2 shrink-0">
-          <span class="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-medium text-white">❄️ Climatizado</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-medium text-white">♿ Entrada e banheiro adaptados</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-medium text-white">👨‍👩‍👧‍👦 Familiar</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-medium">Familiar</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-medium">Climatizado</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-medium">Entrada e banheiro adaptados</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CARDÁPIO OFICIAL -->
-  <section id="cardapio" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-14 sm:py-20">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+  <!-- CARDÁPIO OFICIAL (25 ITENS EXATOS) -->
+  <section id="cardapio" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
       <div>
         <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-goldText">GASTRONOMIA</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">Cardápio Oficial</h2>
       </div>
-      <p class="text-xs sm:text-sm text-brand-muted max-w-md">
-        Selecione uma categoria abaixo ou clique em <strong>+ Pedir no assistente</strong> para montar seu pedido.
-      </p>
+
+      <!-- Barra de busca -->
+      <div class="relative w-full lg:w-80">
+        <svg class="w-4 h-4 text-brand-muted absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input
+          id="menu-search"
+          type="text"
+          placeholder="Buscar por nome ou ingrediente..."
+          class="w-full pl-11 pr-4 py-2.5 rounded-full bg-brand-card border border-brand-border text-sm text-brand-dark placeholder-brand-muted/70 focus:outline-none focus:border-brand-goldText transition shadow-sm"
+        />
+      </div>
     </div>
 
+    <!-- Abas de categoria -->
     <div id="menu-tabs" class="flex flex-wrap gap-2 mb-6"></div>
 
-    <div id="exec-note" class="mb-6 rounded-2xl bg-brand-card border border-brand-border px-5 py-3.5 text-xs sm:text-sm text-brand-muted flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <!-- Aviso dos Pratos Executivos e Promoção de Terça/Quarta -->
+    <div id="exec-note" class="mb-6 rounded-2xl bg-brand-card border border-brand-border px-5 py-4 text-xs sm:text-sm text-brand-muted flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-sm">
       <span>
-        <strong class="text-brand-dark">Pratos Executivos (Terça a Sexta, apenas no almoço):</strong> Acompanham arroz, feijão carioca, farofa da casa e salada simples.
+        <strong class="text-brand-dark">Pratos Executivos (Terça a Sexta, almoço):</strong> Acompanham arroz, feijão carioca, farofa da casa e salada simples.
       </span>
-      <span class="text-xs font-semibold text-brand-goldText shrink-0">
-        Promoção Ter/Qua: 2 executivos → bebida por R$ 4,00
+      <span class="inline-flex items-center text-xs font-semibold text-brand-goldText bg-brand-gold/15 border border-brand-gold/40 px-3 py-1.5 rounded-full shrink-0">
+        Terça e Quarta: 2 executivos no salão → água ou refri lata por R$ 4,00 cada
       </span>
     </div>
 
+    <!-- Grid dos 25 pratos -->
     <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-    <div class="mt-8 rounded-2xl bg-amber-50/80 border border-amber-200/80 p-5 text-xs sm:text-sm text-amber-950 leading-relaxed">
-      <strong>Restrições Alimentares e Alergias:</strong> Temos opções <strong>vegetarianas</strong> e <strong>veganas</strong> sinalizadas no cardápio. Nossa cozinha manipula <strong>glúten, lactose, ovos, frutos do mar e amendoim</strong>, podendo haver contaminação cruzada. Em caso de alergia severa, confirme diretamente com nossa equipe antes de finalizar o pedido.
+    <!-- Restrições Alimentares e Alergias -->
+    <div class="mt-9 rounded-2xl bg-amber-50/90 border border-amber-200 p-5 text-xs sm:text-sm text-amber-950 leading-relaxed space-y-1">
+      <p><strong>Restrições Alimentares e Alergias:</strong> Temos opções <strong>vegetarianas</strong> e <strong>veganas</strong> sinalizadas no cardápio.</p>
+      <p>A cozinha manipula <strong>glúten, lactose, ovos, frutos do mar e amendoim</strong>, podendo haver contaminação cruzada.</p>
+      <p>Não garantimos ausência total de traços de alérgenos. Em caso de alergia severa, confirme com a equipe antes do pedido.</p>
     </div>
   </section>
 
-  <!-- HORÁRIOS E PROMOÇÕES -->
-  <section id="horarios" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-10">
+  <!-- HORÁRIOS DA SEMANA E PROMOÇÕES OFICIAIS ATUAIS -->
+  <section id="horarios" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-7 rounded-[18px] bg-brand-card border border-brand-border p-6 sm:p-8 shadow-sm">
+      <!-- Horários -->
+      <div class="lg:col-span-7 rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-8 shadow-sm">
         <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-goldText">FUNCIONAMENTO</span>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-dark mt-1 mb-5">Horários da Semana</h2>
         <div class="divide-y divide-brand-border text-sm">
-          <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+          <div class="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
             <span class="font-semibold text-brand-dark">Segunda-feira</span>
-            <span class="text-red-700 font-medium">Fechado</span>
+            <span class="text-red-700 font-semibold">Fechado</span>
           </div>
-          <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+          <div class="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
             <span class="font-semibold text-brand-dark">Terça a Quinta-feira</span>
             <span class="text-brand-muted">11h30 às 15h00 (almoço) | 18h30 às 22h30 (jantar e delivery)</span>
           </div>
-          <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+          <div class="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
             <span class="font-semibold text-brand-dark">Sexta-feira e Sábado</span>
             <span class="text-brand-muted">11h30 às 15h30 (almoço) | 18h30 às 23h30 (jantar e delivery)</span>
           </div>
-          <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+          <div class="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
             <span class="font-semibold text-brand-dark">Domingo e Feriados</span>
             <span class="text-brand-muted">12h00 às 17h30 (apenas almoço)</span>
           </div>
         </div>
         <p class="mt-4 text-xs text-brand-muted italic">
-          Observação: Pedidos para delivery encerram <strong>45 minutos antes</strong> do fechamento da cozinha.
+          Pedidos para delivery encerram <strong>45 minutos antes</strong> do fechamento da cozinha.
         </p>
       </div>
 
-      <div class="lg:col-span-5 rounded-[18px] bg-brand-dark text-[#f4f0e8] p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+      <!-- Promoções Oficiais Atuais -->
+      <div class="lg:col-span-5 rounded-2xl bg-brand-dark text-brand-cream p-6 sm:p-8 shadow-sm flex flex-col justify-between">
         <div>
           <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-gold">VANTAGENS</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1 mb-5">Promoções Oficiais</h2>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1 mb-5">Promoções Oficiais Atuais</h2>
           <div class="space-y-4">
             <div class="rounded-xl bg-white/5 border border-white/10 p-4">
-              <h3 class="font-serif font-bold text-brand-gold text-base">Almoço Executivo em Dobro</h3>
-              <p class="text-xs sm:text-sm text-[#f4f0e8]/85 mt-1 leading-relaxed">
-                <strong>Terça e Quarta:</strong> Na compra de 2 pratos executivos no salão, a bebida não alcoólica (água ou refrigerante lata) sai por <strong>R$ 4,00 cada</strong>.
+              <h3 class="font-serif font-bold text-brand-gold text-base">Almoço Executivo em Dobro (Terça e Quarta)</h3>
+              <p class="text-xs sm:text-sm text-brand-cream/85 mt-1.5 leading-relaxed">
+                Na compra de 2 pratos executivos no salão, a bebida não alcoólica (água ou refrigerante lata) sai por <strong>R$ 4,00 cada</strong>.
               </p>
             </div>
             <div class="rounded-xl bg-white/5 border border-white/10 p-4">
               <h3 class="font-serif font-bold text-brand-gold text-base">Entrega Grátis</h3>
-              <p class="text-xs sm:text-sm text-[#f4f0e8]/85 mt-1 leading-relaxed">
+              <p class="text-xs sm:text-sm text-brand-cream/85 mt-1.5 leading-relaxed">
                 Em pedidos acima de <strong>R$ 150,00</strong> dentro do raio de <strong>3 km</strong>.
               </p>
             </div>
@@ -262,7 +311,7 @@
   </section>
 
   <!-- DELIVERY, RETIRADA, RESERVAS E PAGAMENTOS -->
-  <section id="pedidos" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-14 sm:py-20">
+  <section id="atendimento" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
     <div class="mb-10">
       <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-goldText">ATENDIMENTO</span>
       <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">
@@ -271,11 +320,896 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="rounded-[18px] bg-brand-card border border-brand-border p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+      <!-- Delivery e Retirada -->
+      <div class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-7 shadow-sm flex flex-col justify-between">
         <div>
           <span class="text-[11px] font-bold tracking-[0.12em] uppercase text-brand-goldText">PEDIDOS</span>
           <h3 class="font-serif text-xl font-bold text-brand-dark mt-1 mb-4">Delivery e Retirada</h3>
           <ul class="space-y-2.5 text-sm text-brand-muted leading-relaxed">
-            <li><strong class="text-brand-dark">Delivery:</strong> WhatsApp e aplicativos no raio de até 6 km.</li>
+            <li><strong class="text-brand-dark">Delivery:</strong> WhatsApp e aplicativos até 6 km.</li>
             <li><strong class="text-brand-dark">Taxa de entrega:</strong> R$ 6,00 (até 3 km) | R$ 10,00 (de 3 a 6 km).</li>
-            <li><strong class="text-brand-dark">Tempo médio:</strong> 35 a 55 minutos (pode variar em horários de pico ou chuva).</li>
+            <li><strong class="text-brand-dark">Tempo médio:</strong> 35 a 55 minutos (varia em horários de pico ou chuva).</li>
+            <li><strong class="text-brand-dark">Pedido mínimo:</strong> R$ 35,00.</li>
+            <li><strong class="text-brand-dark">Retirada no balcão:</strong> sem taxa, preparo médio de 20 a 30 minutos.</li>
+          </ul>
+        </div>
+        <button onclick="toggleCart(true)" class="mt-6 w-full py-2.5 px-4 rounded-full bg-brand-dark hover:bg-brand-olive text-white font-medium text-sm transition cursor-pointer">
+          Abrir carrinho de pedido
+        </button>
+      </div>
+
+      <!-- Reservas -->
+      <div class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-[11px] font-bold tracking-[0.12em] uppercase text-brand-goldText">SALÃO</span>
+          <h3 class="font-serif text-xl font-bold text-brand-dark mt-1 mb-4">Reservas de Mesa</h3>
+          <ul class="space-y-2.5 text-sm text-brand-muted leading-relaxed">
+            <li><strong class="text-brand-dark">Grupos:</strong> 4 a 12 pessoas.</li>
+            <li><strong class="text-brand-dark">Dias e horários:</strong> terça a sexta no jantar e aos domingos (chegada até 12h30).</li>
+            <li><strong class="text-brand-dark">Tolerância de atraso:</strong> 15 minutos.</li>
+            <li><strong class="text-brand-dark">Acima de 12 pessoas ou eventos:</strong> encaminhamos para atendente humano.</li>
+          </ul>
+        </div>
+        <button onclick="openReservationModal()" class="mt-6 w-full py-2.5 px-4 rounded-full bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold text-sm transition cursor-pointer">
+          Solicitar reserva de mesa
+        </button>
+      </div>
+
+      <!-- Formas de Pagamento -->
+      <div class="rounded-2xl bg-brand-card border border-brand-border p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-[11px] font-bold tracking-[0.12em] uppercase text-brand-goldText">PAGAMENTO</span>
+          <h3 class="font-serif text-xl font-bold text-brand-dark mt-1 mb-4">Formas de Pagamento</h3>
+          <div class="space-y-3.5 text-sm text-brand-muted leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-brand-cream border border-brand-border">
+              <p class="font-semibold text-brand-dark mb-1">Presencial</p>
+              <p>Pix, dinheiro, cartão de débito/crédito (Visa, Mastercard, Elo, Amex) e vales-refeição (Alelo, Sodexo/Pluxee, VR, Ticket).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-brand-cream border border-brand-border">
+              <p class="font-semibold text-brand-dark mb-1">Delivery</p>
+              <p>Pix antecipado, cartão de crédito/débito na entrega ou dinheiro (informar troco).</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/5500912344444" target="_blank" rel="noopener noreferrer" class="mt-6 block text-center w-full py-2.5 px-4 rounded-full border border-brand-dark/25 hover:bg-brand-cream text-brand-dark font-medium text-sm transition">
+          WhatsApp (00) 91234-4444
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ COMPLETO -->
+  <footer id="contato" class="bg-brand-dark text-brand-cream pt-14 pb-24 sm:pb-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <span class="font-serif text-2xl font-bold text-white">Patolinos Food</span>
+          <p class="text-sm text-brand-cream/75 mt-3 leading-relaxed">
+            Restaurante brasileiro tradicional e contemporâneo, focado em carnes, massas, pratos executivos e porções para compartilhar.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold mb-3">Endereço</h4>
+          <p class="text-sm text-brand-cream/85 leading-relaxed">
+            Avenida das Acácias, 780 — Bairro Jardim Horizonte<br/>
+            Cidade Modelo - SP
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold mb-3">Contato Oficial</h4>
+          <ul class="space-y-2 text-sm text-brand-cream/85">
+            <li>
+              Telefone / WhatsApp:
+              <a href="https://wa.me/5500912344444" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-brand-gold transition">
+                (00) 91234-4444
+              </a>
+            </li>
+            <li>Instagram: <strong class="text-white font-semibold">@patolinosfood.oficial</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-cream/55 gap-2">
+        <p>© Patolinos Food — Todos os direitos reservados.</p>
+        <p>Assistente virtual oficial em Português (PT / EN / ES).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NOTIFICAÇÃO (TOAST) -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toast-msg" class="px-5 py-2.5 rounded-full bg-brand-dark text-brand-gold border border-brand-gold/40 text-xs sm:text-sm font-semibold shadow-xl">
+      Item adicionado ao pedido!
+    </div>
+  </div>
+
+  <!-- CARRINHO LATERAL DESLIZANTE (DRAWER) -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/55 backdrop-blur-xs z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-brand-card border-l border-brand-border shadow-2xl z-50 flex flex-col translate-x-full drawer-transition">
+    <div class="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0">
+      <div>
+        <h3 class="font-serif text-xl font-bold">Seu Pedido</h3>
+        <p class="text-xs text-brand-gold">Patolinos Food • WhatsApp (00) 91234-4444</p>
+      </div>
+      <button onclick="toggleCart(false)" aria-label="Fechar carrinho" class="p-2 rounded-full hover:bg-white/10 transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div id="cart-items-container" class="space-y-3"></div>
+
+      <!-- Opções de entrega/retirada e pagamento -->
+      <div id="cart-options" class="space-y-4 pt-3 border-t border-brand-border">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-brand-goldText mb-2">Modalidade</label>
+          <select id="cart-mode" onchange="onCartModeChange()" class="w-full rounded-xl bg-brand-cream border border-brand-border px-3.5 py-2.5 text-sm text-brand-dark focus:outline-none focus:border-brand-goldText">
+            <option value="delivery_3km">Delivery — até 3 km (R$ 6,00 | Grátis &gt; R$ 150,00)</option>
+            <option value="delivery_6km">Delivery — de 3 a 6 km (R$ 10,00)</option>
+            <option value="pickup">Retirada no balcão (Grátis — 20 a 30 min)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-brand-goldText mb-2">Forma de Pagamento</label>
+          <select id="cart-payment" class="w-full rounded-xl bg-brand-cream border border-brand-border px-3.5 py-2.5 text-sm text-brand-dark focus:outline-none focus:border-brand-goldText"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-brand-goldText mb-2">Endereço / Observações / Troco</label>
+          <textarea
+            id="cart-notes"
+            rows="2"
+            placeholder="Ex.: Endereço completo (para delivery), troco para quanto, ponto da carne ou alergias..."
+            class="w-full rounded-xl bg-brand-cream border border-brand-border px-3.5 py-2.5 text-sm text-brand-dark placeholder-brand-muted/70 focus:outline-none focus:border-brand-goldText"
+          ></textarea>
+        </div>
+
+        <div id="cart-min-warning" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 font-medium">
+          Pedido mínimo para delivery: <strong>R$ 35,00</strong>. Adicione mais itens ou escolha Retirada no balcão.
+        </div>
+      </div>
+    </div>
+
+    <div class="p-5 bg-brand-cream border-t border-brand-border space-y-2 shrink-0">
+      <div class="flex justify-between text-sm text-brand-muted">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" class="font-medium text-brand-dark">R$ 0,00</span>
+      </div>
+      <div class="flex justify-between text-sm text-brand-muted">
+        <span>Taxa de entrega</span>
+        <span id="cart-fee" class="font-medium text-brand-dark">R$ 0,00</span>
+      </div>
+      <div class="flex justify-between text-base font-bold text-brand-dark pt-2 border-t border-brand-border">
+        <span>Total</span>
+        <span id="cart-total">R$ 0,00</span>
+      </div>
+      <button
+        id="cart-checkout-btn"
+        onclick="sendCartToWhatsApp()"
+        class="w-full mt-2 py-3 px-4 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-md transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        Enviar pedido pelo WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL DE RESERVA DE MESA -->
+  <div id="reserve-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-brand-card border border-brand-border rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="bg-brand-dark text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-bold">Solicitar Reserva</h3>
+          <p class="text-xs text-brand-gold">4 a 12 pessoas • Tolerância de 15 minutos</p>
+        </div>
+        <button onclick="closeReservationModal()" aria-label="Fechar modal" class="p-1.5 rounded-full hover:bg-white/10 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="reserve-form" class="p-6 space-y-4">
+        <p class="text-xs text-brand-muted bg-brand-cream border border-brand-border rounded-xl p-3 leading-relaxed">
+          Reservas disponíveis de <strong>terça a sexta no jantar</strong> e aos <strong>domingos (chegada até 12h30)</strong>.
+        </p>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-brand-goldText mb-1.5">Seu nome</label>
+          <input id="res-name" type="text" required placeholder="Ex.: Ana Paula" class="w-full rounded-xl bg-brand-cream border border-brand-border px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-goldText" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brand-goldText mb-1.5">Pessoas</label>
+            <input id="res-people" type="number" min="1" value="4" oninput="checkReservationGroup()" required class="w-full rounded-xl bg-brand-cream border border-brand-border px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-goldText" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brand-goldText mb-1.5">Data</label>
+            <input id="res-date" type="date" required class="w-full rounded-xl bg-brand-cream border border-brand-border px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-goldText" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-brand-goldText mb-1.5">Horário</label>
+          <input id="res-time" type="time" value="19:30" required class="w-full rounded-xl bg-brand-cream border border-brand-border px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-goldText" />
+        </div>
+
+        <div id="res-validation-msg" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-950 leading-relaxed"></div>
+
+        <button id="res-submit-btn" type="submit" class="w-full py-3 rounded-full bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold text-sm shadow-md transition cursor-pointer">
+          Confirmar e enviar no WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ASSISTENTE VIRTUAL FLUTUANTE (PT / EN / ES) -->
+  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
+    <div id="chat-window" class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-[400px] max-w-[420px] h-[550px] max-h-[82vh] rounded-3xl bg-brand-card border border-brand-border shadow-2xl flex flex-col overflow-hidden">
+      <div class="bg-brand-dark text-white px-4 py-3.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="relative w-9 h-9 rounded-full bg-brand-gold text-brand-dark font-serif font-bold text-lg flex items-center justify-center shrink-0">
+            P
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-brand-dark"></span>
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-white text-sm leading-tight">Patolinos Food</h3>
+            <p class="text-[11px] text-brand-gold">Assistente Oficial • PT / EN / ES</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <div class="flex items-center bg-white/10 rounded-full p-0.5 text-[10px] font-bold">
+            <button onclick="setChatLanguage('pt', true)" id="lang-btn-pt" class="px-2 py-0.5 rounded-full bg-brand-gold text-brand-dark transition cursor-pointer">PT</button>
+            <button onclick="setChatLanguage('en', true)" id="lang-btn-en" class="px-2 py-0.5 rounded-full text-white/80 hover:text-white transition cursor-pointer">EN</button>
+            <button onclick="setChatLanguage('es', true)" id="lang-btn-es" class="px-2 py-0.5 rounded-full text-white/80 hover:text-white transition cursor-pointer">ES</button>
+          </div>
+          <button onclick="toggleChat(false)" aria-label="Fechar assistente" class="p-1.5 rounded-full text-white/75 hover:text-white hover:bg-white/10 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm bg-brand-cream/70"></div>
+      <div id="chat-quick-replies" class="px-3 py-2 bg-brand-card border-t border-brand-border flex gap-1.5 overflow-x-auto shrink-0"></div>
+
+      <form id="chat-form" class="p-3 bg-brand-card border-t border-brand-border flex items-center gap-2 shrink-0">
+        <input
+          id="chat-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Pergunte sobre cardápio, horários, reservas..."
+          class="flex-1 bg-brand-cream text-brand-dark placeholder-brand-muted/70 text-sm rounded-full px-4 py-2.5 border border-brand-border focus:outline-none focus:border-brand-goldText transition"
+        />
+        <button type="submit" aria-label="Enviar mensagem" class="w-10 h-10 rounded-full bg-brand-dark hover:bg-brand-olive text-brand-gold flex items-center justify-center shrink-0 transition cursor-pointer">
+          <svg class="w-4 h-4 translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <button
+      onclick="toggleChat()"
+      aria-label="Abrir assistente virtual"
+      class="chat-pulse relative flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-brand-dark hover:bg-brand-olive text-white border border-brand-gold/50 font-semibold text-sm shadow-xl transition cursor-pointer"
+    >
+      <span class="w-2.5 h-2.5 rounded-full bg-brand-gold"></span>
+      <span>Assistente Patolinos</span>
+    </button>
+  </div>
+
+  <!-- SCRIPT PRINCIPAL: DADOS OFICIAIS, CARDÁPIO, CARRINHO, RESERVA E ASSISTENTE -->
+  <script>
+    const OFFICIAL = {
+      name: "Patolinos Food",
+      style: "Restaurante brasileiro tradicional e contemporâneo, focado em carnes, massas, pratos executivos e porções para compartilhar.",
+      environment: "Familiar, climatizado e acessível (entrada e banheiro adaptados).",
+      address: "Avenida das Acácias, 780 — Bairro Jardim Horizonte, Cidade Modelo - SP",
+      phone: "(00) 91234-4444",
+      whatsappRaw: "5500912344444",
+      instagram: "@patolinosfood.oficial",
+      hours: {
+        seg: "Segunda-feira: Fechado",
+        terQui: "Terça a Quinta-feira: 11h30 às 15h00 (almoço) | 18h30 às 22h30 (jantar e delivery)",
+        sexSab: "Sexta-feira e Sábado: 11h30 às 15h30 (almoço) | 18h30 às 23h30 (jantar e delivery)",
+        dom: "Domingo e Feriados: 12h00 às 17h30 (apenas almoço)",
+        cutoff: "Pedidos para delivery encerram 45 minutos antes do fechamento da cozinha."
+      },
+      delivery: {
+        minOrder: 35.00,
+        fee3km: 6.00,
+        fee6km: 10.00,
+        freeAbove: 150.00
+      },
+      payments: {
+        presencial: "Pix, dinheiro, cartão de débito/crédito (Visa, Mastercard, Elo, Amex) e vales-refeição (Alelo, Sodexo/Pluxee, VR, Ticket).",
+        delivery: "Pix antecipado, cartão de crédito/débito na entrega ou dinheiro (informar troco)."
+      }
+    };
+
+    // EXATAMENTE OS 25 ITENS OFICIAIS
+    const MENU_ITEMS = [
+      // Entradas e Porções (4)
+      { id: "pao-alho", category: "Entradas e Porções", name: "Pão de Alho da Casa (4 unid.)", desc: "Pão artesanal gratinado com creme de alho e queijo mussarela.", price: 22.00, tags: ["Vegetariano"] },
+      { id: "bolinho-costela", category: "Entradas e Porções", name: "Bolinho de Costela (8 unid.)", desc: "Acompanha molho de pimenta biquinho agridoce.", price: 38.00, tags: [] },
+      { id: "isca-file", category: "Entradas e Porções", name: "Isca de Filé Mignon com Fritas", desc: "Filé acebolado, batatas rústicas e molho gorgonzola à parte. Serve 2 a 3 pessoas.", price: 68.00, tags: [] },
+      { id: "provolone-milanesa", category: "Entradas e Porções", name: "Provolone à Milanesa", desc: "Cubos de provolone empanados e crocantes com geleia de pimenta.", price: 42.00, tags: ["Vegetariano"] },
+
+      // Pratos Executivos (4)
+      { id: "exec-contrafile", category: "Pratos Executivos", name: "Contrafilé Grelhado", desc: "Acompanha fritas crocantes.", price: 44.00, tags: ["Almoço Ter-Sex"] },
+      { id: "exec-frango-parmegiana", category: "Pratos Executivos", name: "Filé de Frango à Parmegiana", desc: "Acompanha purê de batata ou fritas.", price: 42.00, tags: ["Almoço Ter-Sex"] },
+      { id: "exec-picadinho", category: "Pratos Executivos", name: "Picadinho da Casa", desc: "Acompanha ovo frito, banana à milanesa e pastelzinho de queijo.", price: 48.00, tags: ["Almoço Ter-Sex"] },
+      { id: "exec-tilapia", category: "Pratos Executivos", name: "Filé de Tilápia Grelhado", desc: "Acompanha legumes salteados.", price: 46.00, tags: ["Almoço Ter-Sex"] },
+
+      // Pratos Principais — À La Carte (4)
+      { id: "file-parmegiana", category: "Pratos Principais", name: "Filé Mignon à Parmegiana (2 pessoas)", desc: "Filé empanado com molho de tomate caseiro e mussarela gratinada. Acompanha arroz branco e fritas.", price: 118.00, tags: [] },
+      { id: "picanha-chapa", category: "Pratos Principais", name: "Picanha na Chapa (2 pessoas)", desc: "Acompanha arroz biro-biro, farofa de ovos, vinagrete e batata rústica.", price: 138.00, tags: [] },
+      { id: "strogonoff-file", category: "Pratos Principais", name: "Strogonoff de Filé Mignon (Individual)", desc: "Acompanha arroz branco e batata palha crocante.", price: 56.00, tags: [] },
+      { id: "salmao-grelhado", category: "Pratos Principais", name: "Salmão Grelhado ao Molho de Maracujá (Individual)", desc: "Acompanha arroz com brócolis e legumes no vapor.", price: 68.00, tags: [] },
+
+      // Massas e Opções Vegetarianas (4)
+      { id: "fettuccine-branco", category: "Massas e Opções Vegetarianas", name: "Fettuccine ao Molho Branco com Frango Grelhado", desc: "Massa artesanal fresca com tiras de frango grelhado.", price: 49.00, tags: [] },
+      { id: "lasanha-bolonhesa", category: "Massas e Opções Vegetarianas", name: "Lasanha à Bolonhesa Gratinada", desc: "Camadas de massa, molho bolonhesa caseiro, presunto e mussarela.", price: 52.00, tags: [] },
+      { id: "risoto-funghi", category: "Massas e Opções Vegetarianas", name: "Risoto de Funghi Secchi (Vegetariano)", desc: "Arroz arbóreo cremoso com funghi e parmesão.", price: 58.00, tags: ["Vegetariano"] },
+      { id: "nhoque-sugo", category: "Massas e Opções Vegetarianas", name: "Nhoque de Batata ao Sugo (Vegetariano/Vegano)", desc: "Nhoque macio de batata com molho de tomate rústico e manjericão.", price: 46.00, tags: ["Vegetariano", "Vegano"] },
+
+      // Sobremesas (3)
+      { id: "pudim-casa", category: "Sobremesas", name: "Pudim de Leite Condensado da Casa", desc: "Fatia tradicional com calda de caramelo.", price: 18.00, tags: [] },
+      { id: "petit-gateau", category: "Sobremesas", name: "Petit Gâteau com Sorvete de Creme", desc: "Bolinho quente de chocolate acompanhado de sorvete de creme.", price: 26.00, tags: [] },
+      { id: "mousse-maracuja", category: "Sobremesas", name: "Mousse de Maracujá", desc: "Mousse leve com calda natural da fruta.", price: 16.00, tags: [] },
+
+      // Bebidas (6)
+      { id: "agua-mineral", category: "Bebidas", name: "Água Mineral (com ou sem gás — 500 ml)", desc: "Água mineral com ou sem gás.", price: 6.00, tags: [] },
+      { id: "refrigerante-lata", category: "Bebidas", name: "Refrigerante Lata (Coca-Cola, Guaraná, Sprite — 350 ml)", desc: "Refrigerante gelado em lata 350 ml.", price: 7.00, tags: [] },
+      { id: "suco-natural", category: "Bebidas", name: "Suco Natural (Laranja, Limão ou Maracujá — 400 ml)", desc: "Suco natural feito na hora.", price: 12.00, tags: [] },
+      { id: "chopp-pilsen", category: "Bebidas", name: "Chopp Pilsen (300 ml)", desc: "Chopp Pilsen 300 ml.", price: 11.00, tags: [] },
+      { id: "cerveja-long-neck", category: "Bebidas", name: "Cerveja Long Neck (Heineken, Stella, Original)", desc: "Cerveja long neck gelada.", price: 14.00, tags: [] },
+      { id: "caipirinha-limao", category: "Bebidas", name: "Caipirinha de Limão (Cachaça ou Vodka)", desc: "Preparada com cachaça ou vodka.", price: 24.00, tags: [] }
+    ];
+
+    const CATEGORIES = [
+      "Todos",
+      "Entradas e Porções",
+      "Pratos Executivos",
+      "Pratos Principais",
+      "Massas e Opções Vegetarianas",
+      "Sobremesas",
+      "Bebidas"
+    ];
+
+    let activeCategory = "Todos";
+    let searchQuery = "";
+    let cart = [];
+
+    function formatBRL(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function normalizeText(text) {
+      return (text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    }
+
+    function escapeHtml(str) {
+      return (str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-msg");
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove("opacity-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("opacity-0"), 2200);
+    }
+
+    // Card dinâmico "HOJE"
+    function updateTodayHours() {
+      const el = document.getElementById("today-hours-text");
+      if (!el) return;
+      const day = new Date().getDay();
+      const map = {
+        0: "Domingo e Feriados: 12h00 às 17h30 (apenas almoço)",
+        1: "Segunda-feira: Fechado",
+        2: "Terça-feira: 11h30 às 15h00 e 18h30 às 22h30",
+        3: "Quarta-feira: 11h30 às 15h00 e 18h30 às 22h30",
+        4: "Quinta-feira: 11h30 às 15h00 e 18h30 às 22h30",
+        5: "Sexta-feira: 11h30 às 15h30 e 18h30 às 23h30",
+        6: "Sábado: 11h30 às 15h30 e 18h30 às 23h30"
+      };
+      el.textContent = map[day] || map[6];
+    }
+
+    // Menu mobile
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileMenuBtn?.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    mobileMenu?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+
+    // Cardápio: abas e busca
+    function renderMenuTabs() {
+      const el = document.getElementById("menu-tabs");
+      if (!el) return;
+      el.innerHTML = CATEGORIES.map(cat => `
+        <button
+          onclick="selectCategory('${cat}')"
+          class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition cursor-pointer ${
+            cat === activeCategory
+              ? 'bg-brand-dark text-white border-brand-dark shadow-sm'
+              : 'bg-brand-card text-brand-dark border-brand-border hover:border-brand-goldText'
+          }"
+        >${cat}</button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderMenuTabs();
+      renderMenuGrid();
+    }
+
+    document.getElementById("menu-search")?.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderMenuGrid();
+    });
+
+    function renderMenuGrid() {
+      const grid = document.getElementById("menu-grid");
+      const execNote = document.getElementById("exec-note");
+      if (!grid) return;
+      execNote?.classList.toggle("hidden", activeCategory !== "Todos" && activeCategory !== "Pratos Executivos");
+
+      const q = normalizeText(searchQuery);
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = activeCategory === "Todos" || item.category === activeCategory;
+        const matchSearch = !q || normalizeText(item.name + " " + item.desc + " " + item.category + " " + item.tags.join(" ")).includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-brand-muted text-sm">Nenhum prato encontrado para "<strong>${escapeHtml(searchQuery)}</strong>".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="rounded-2xl bg-brand-card border border-brand-border p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-goldText">${item.category}</span>
+              <span class="font-semibold text-brand-dark text-sm whitespace-nowrap">${formatBRL(item.price)}</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-brand-dark mt-1.5">${item.name}</h3>
+            <p class="text-xs sm:text-sm text-brand-muted mt-1.5 leading-relaxed">${item.desc}</p>
+            ${item.tags.length ? `
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                ${item.tags.map(t => `<span class="px-2.5 py-0.5 rounded-full bg-brand-cream border border-brand-border text-[11px] font-medium text-brand-dark">${t}</span>`).join("")}
+              </div>
+            ` : ""}
+          </div>
+          <button
+            onclick="addToCart('${item.id}')"
+            class="mt-5 w-full py-2.5 px-4 rounded-full bg-brand-cream hover:bg-brand-gold text-brand-dark border border-brand-border hover:border-brand-gold text-xs font-semibold transition cursor-pointer"
+          >+ Adicionar</button>
+        </article>
+      `).join("");
+    }
+
+    // =========================================================================
+    // CARRINHO LATERAL DESLIZANTE (DRAWER)
+    // =========================================================================
+    function toggleCart(open) {
+      const drawer = document.getElementById("cart-drawer");
+      const backdrop = document.getElementById("cart-backdrop");
+      if (!drawer || !backdrop) return;
+      if (open) {
+        backdrop.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+        renderCart();
+      } else {
+        backdrop.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    function addToCart(itemId) {
+      const item = MENU_ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+      const existing = cart.find(c => c.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      updateCartBadge();
+      showToast(`"${item.name}" adicionado ao pedido!`);
+    }
+
+    function changeCartQty(itemId, delta) {
+      const idx = cart.findIndex(c => c.id === itemId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge() {
+      const badge = document.getElementById("cart-badge");
+      if (!badge) return;
+      badge.textContent = cart.reduce((acc, i) => acc + i.qty, 0);
+    }
+
+    function onCartModeChange() {
+      const mode = document.getElementById("cart-mode")?.value || "delivery_3km";
+      const paySelect = document.getElementById("cart-payment");
+      if (!paySelect) return;
+
+      if (mode === "pickup") {
+        paySelect.innerHTML = `
+          <option value="Pix">Pix</option>
+          <option value="Dinheiro">Dinheiro</option>
+          <option value="Cartão de débito">Cartão de débito</option>
+          <option value="Cartão de crédito (Visa, Mastercard, Elo, Amex)">Cartão de crédito (Visa, Mastercard, Elo, Amex)</option>
+          <option value="Vale-refeição (Alelo, Sodexo/Pluxee, VR, Ticket)">Vale-refeição (Alelo, Sodexo/Pluxee, VR, Ticket)</option>
+        `;
+      } else {
+        paySelect.innerHTML = `
+          <option value="Pix antecipado">Pix antecipado</option>
+          <option value="Cartão de crédito/débito na entrega">Cartão de crédito/débito na entrega</option>
+          <option value="Dinheiro (informar troco)">Dinheiro (informar troco)</option>
+        `;
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items-container");
+      const subtotalEl = document.getElementById("cart-subtotal");
+      const feeEl = document.getElementById("cart-fee");
+      const totalEl = document.getElementById("cart-total");
+      const minWarning = document.getElementById("cart-min-warning");
+      const checkoutBtn = document.getElementById("cart-checkout-btn");
+      const mode = document.getElementById("cart-mode")?.value || "delivery_3km";
+
+      if (!container) return;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-sm text-brand-muted">Seu pedido está vazio. Escolha seus pratos no cardápio.</div>`;
+        subtotalEl.textContent = formatBRL(0);
+        feeEl.textContent = formatBRL(0);
+        totalEl.textContent = formatBRL(0);
+        minWarning?.classList.add("hidden");
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="rounded-xl bg-brand-cream border border-brand-border p-3.5 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h4 class="font-semibold text-sm text-brand-dark truncate">${item.name}</h4>
+            <p class="text-xs text-brand-muted mt-0.5">${formatBRL(item.price)} un. • <strong>${formatBRL(item.price * item.qty)}</strong></p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="changeCartQty('${item.id}', -1)" class="w-7 h-7 rounded-full bg-white border border-brand-border hover:border-brand-dark text-sm font-bold flex items-center justify-center cursor-pointer">−</button>
+            <span class="w-5 text-center text-sm font-semibold">${item.qty}</span>
+            <button onclick="changeCartQty('${item.id}', 1)" class="w-7 h-7 rounded-full bg-white border border-brand-border hover:border-brand-dark text-sm font-bold flex items-center justify-center cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      const subtotal = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      let fee = 0;
+      if (mode === "delivery_3km") {
+        fee = subtotal > OFFICIAL.delivery.freeAbove ? 0 : OFFICIAL.delivery.fee3km;
+      } else if (mode === "delivery_6km") {
+        fee = OFFICIAL.delivery.fee6km;
+      }
+
+      const isDelivery = mode !== "pickup";
+      const belowMin = isDelivery && subtotal < OFFICIAL.delivery.minOrder;
+
+      subtotalEl.textContent = formatBRL(subtotal);
+      feeEl.textContent = mode === "pickup" ? "Grátis" : (fee === 0 ? "Grátis (> R$ 150)" : formatBRL(fee));
+      totalEl.textContent = formatBRL(subtotal + fee);
+
+      minWarning?.classList.toggle("hidden", !belowMin);
+      checkoutBtn.disabled = belowMin;
+    }
+
+    function sendCartToWhatsApp() {
+      if (cart.length === 0) return;
+      const modeSelect = document.getElementById("cart-mode");
+      const modeVal = modeSelect.value;
+      const modeText = modeSelect.options[modeSelect.selectedIndex].text;
+      const payment = document.getElementById("cart-payment").value;
+      const notes = (document.getElementById("cart-notes").value || "").trim();
+
+      const subtotal = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      let fee = 0;
+      if (modeVal === "delivery_3km") fee = subtotal > OFFICIAL.delivery.freeAbove ? 0 : OFFICIAL.delivery.fee3km;
+      else if (modeVal === "delivery_6km") fee = OFFICIAL.delivery.fee6km;
+
+      const itemsLines = cart.map(i => `• ${i.qty}x ${i.name} — ${formatBRL(i.price * i.qty)}`).join("\n");
+      const msg =
+        `Olá, *Patolinos Food*! Gostaria de fazer o seguinte pedido:\n\n` +
+        `${itemsLines}\n\n` +
+        `*Subtotal:* ${formatBRL(subtotal)}\n` +
+        `*Taxa de entrega:* ${modeVal === "pickup" ? "Grátis (Retirada)" : (fee === 0 ? "Grátis" : formatBRL(fee))}\n` +
+        `*Total:* ${formatBRL(subtotal + fee)}\n\n` +
+        `*Modalidade:* ${modeText}\n` +
+        `*Forma de pagamento:* ${payment}\n` +
+        (notes ? `*Observações / Endereço / Troco:* ${notes}` : "");
+
+      window.open(`https://wa.me/${OFFICIAL.whatsappRaw}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    // =========================================================================
+    // MODAL DE RESERVA DE MESA (VALIDAÇÃO 4 A 12 PESSOAS)
+    // =========================================================================
+    function openReservationModal() {
+      document.getElementById("reserve-modal")?.classList.remove("hidden");
+      const dateInput = document.getElementById("res-date");
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().split("T")[0];
+      }
+      checkReservationGroup();
+    }
+
+    function closeReservationModal() {
+      document.getElementById("reserve-modal")?.classList.add("hidden");
+    }
+
+    function checkReservationGroup() {
+      const people = parseInt(document.getElementById("res-people")?.value || "4", 10);
+      const msgBox = document.getElementById("res-validation-msg");
+      const btn = document.getElementById("res-submit-btn");
+      if (!msgBox || !btn) return;
+
+      if (people > 12) {
+        msgBox.innerHTML = "Para <strong>grupos acima de 12 pessoas ou eventos</strong>, encaminhamos para um atendente humano no WhatsApp.";
+        msgBox.classList.remove("hidden");
+        btn.textContent = "Falar com atendente no WhatsApp";
+      } else if (people < 4) {
+        msgBox.innerHTML = "Aceitamos reservas apenas para grupos de <strong>4 a 12 pessoas</strong>. Para menos pessoas, atendemos por ordem de chegada.";
+        msgBox.classList.remove("hidden");
+        btn.textContent = "Tirar dúvida no WhatsApp";
+      } else {
+        msgBox.classList.add("hidden");
+        btn.textContent = "Confirmar e enviar no WhatsApp";
+      }
+    }
+
+    document.getElementById("reserve-form")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("res-name").value.trim();
+      const people = parseInt(document.getElementById("res-people").value, 10);
+      const date = document.getElementById("res-date").value;
+      const time = document.getElementById("res-time").value;
+
+      let text = "";
+      if (people > 12) {
+        text = `Olá, Patolinos Food! Meu nome é ${name}. Gostaria de falar com um atendente humano para reserva/evento de ${people} pessoas no dia ${date} às ${time}.`;
+      } else if (people < 4) {
+        text = `Olá, Patolinos Food! Meu nome é ${name}. Gostaria de tirar uma dúvida para mesa de ${people} pessoas no dia ${date} às ${time}.`;
+      } else {
+        text = `Olá, Patolinos Food! Gostaria de solicitar uma reserva de mesa:\n• *Nome:* ${name}\n• *Pessoas:* ${people}\n• *Data:* ${date}\n• *Horário:* ${time}\n(Ciente da tolerância de 15 minutos.)`;
+      }
+
+      window.open(`https://wa.me/${OFFICIAL.whatsappRaw}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      closeReservationModal();
+    });
+
+    // =========================================================================
+    // ASSISTENTE VIRTUAL FLUTUANTE (PT / EN / ES)
+    // =========================================================================
+    let currentLang = "pt";
+    const I18N = {
+      pt: {
+        placeholder: "Pergunte sobre cardápio, horários, reservas...",
+        welcome: "Olá! Sou o assistente virtual oficial do <strong>Patolinos Food</strong>. Posso ajudar com <strong>cardápio</strong>, <strong>horários</strong>, <strong>reservas</strong>, <strong>delivery/retirada</strong>, <strong>pagamentos</strong>, <strong>promoções</strong>, <strong>alergias</strong> e <strong>endereço</strong>.",
+        notFound: "Não encontrei essa informação no nosso sistema oficial. Vou te encaminhar para um atendente humano do Patolinos Food para te ajudar melhor, tudo bem?",
+        outOfScope: "Desculpe, eu consigo ajudar apenas com assuntos relacionados ao Patolinos Food, como cardápio, horários, reservas ou pedidos. Como posso te ajudar com isso?",
+        offensive: "Entendo que você possa estar chateado, mas nosso atendimento deve ocorrer com respeito mútuo. Se preferir, posso te encaminhar para um atendente humano.",
+        waBtn: "Falar no WhatsApp (00) 91234-4444",
+        quick: [
+          { label: "Cardápio", prompt: "Quero ver o cardápio" },
+          { label: "Horários", prompt: "Horário de funcionamento" },
+          { label: "Reservas", prompt: "Como faço uma reserva?" },
+          { label: "Delivery", prompt: "Como funciona o delivery?" },
+          { label: "Pagamentos", prompt: "Formas de pagamento" },
+          { label: "Promoções", prompt: "Quais as promoções?" }
+        ]
+      },
+      en: {
+        placeholder: "Ask about menu, hours, reservations...",
+        welcome: "Hello! I am the official virtual assistant for <strong>Patolinos Food</strong>. I can help with our <strong>menu</strong>, <strong>hours</strong>, <strong>reservations</strong>, <strong>delivery/pickup</strong>, <strong>payments</strong>, <strong>promotions</strong>, <strong>allergies</strong>, and <strong>address</strong>.",
+        notFound: "I couldn't find that information in our official system. I'll transfer you to a human attendant at Patolinos Food to help you better, okay?",
+        outOfScope: "Sorry, I can only help with topics related to Patolinos Food, such as menu, hours, reservations, or orders.",
+        offensive: "I understand you may be frustrated, but our service must remain respectful. If you prefer, I can transfer you to a human attendant.",
+        waBtn: "Chat on WhatsApp (00) 91234-4444",
+        quick: [
+          { label: "Menu", prompt: "Show me the menu" },
+          { label: "Hours", prompt: "Opening hours" },
+          { label: "Reservations", prompt: "Reservations" },
+          { label: "Delivery", prompt: "Delivery info" },
+          { label: "Payments", prompt: "Payment methods" }
+        ]
+      },
+      es: {
+        placeholder: "Pregunta sobre menú, horarios, reservas...",
+        welcome: "¡Hola! Soy el asistente virtual oficial de <strong>Patolinos Food</strong>. Puedo ayudarte con el <strong>menú</strong>, <strong>horarios</strong>, <strong>reservas</strong>, <strong>delivery/retiro</strong>, <strong>pagos</strong>, <strong>promociones</strong>, <strong>alergias</strong> y <strong>dirección</strong>.",
+        notFound: "No encontré esa información en nuestro sistema oficial. Te transferiré con un agente humano de Patolinos Food para ayudarte mejor, ¿de acuerdo?",
+        outOfScope: "Lo siento, solo puedo ayudar con temas relacionados con Patolinos Food, como menú, horarios, reservas o pedidos.",
+        offensive: "Entiendo que puedas estar molesto, pero nuestra atención debe mantenerse con respeto mutuo. Si lo prefieres, puedo transferirte con un agente humano.",
+        waBtn: "Hablar por WhatsApp (00) 91234-4444",
+        quick: [
+          { label: "Menú", prompt: "Quiero ver el menú" },
+          { label: "Horarios", prompt: "Horarios de atención" },
+          { label: "Reservas", prompt: "Reservas" },
+          { label: "Delivery", prompt: "Delivery" },
+          { label: "Pagos", prompt: "Formas de pago" }
+        ]
+      }
+    };
+
+    function toggleChat(force) {
+      const win = document.getElementById("chat-window");
+      if (!win) return;
+      const shouldOpen = typeof force === "boolean" ? force : win.classList.contains("hidden");
+      win.classList.toggle("hidden", !shouldOpen);
+      if (shouldOpen && document.getElementById("chat-messages").children.length === 0) {
+        appendChatMsg("bot", I18N[currentLang].welcome);
+        renderQuickReplies();
+      }
+      if (shouldOpen) setTimeout(() => document.getElementById("chat-input")?.focus(), 100);
+    }
+
+    function setChatLanguage(lang, announce = false) {
+      currentLang = lang;
+      ["pt", "en", "es"].forEach(l => {
+        const btn = document.getElementById(`lang-btn-${l}`);
+        if (!btn) return;
+        btn.className = l === lang
+          ? "px-2 py-0.5 rounded-full bg-brand-gold text-brand-dark transition cursor-pointer"
+          : "px-2 py-0.5 rounded-full text-white/80 hover:text-white transition cursor-pointer";
+      });
+      const input = document.getElementById("chat-input");
+      if (input) input.placeholder = I18N[lang].placeholder;
+      renderQuickReplies();
+      if (announce) appendChatMsg("bot", I18N[lang].welcome);
+    }
+
+    function renderQuickReplies() {
+      const el = document.getElementById("chat-quick-replies");
+      if (!el) return;
+      el.innerHTML = I18N[currentLang].quick.map(q => `
+        <button onclick="handleChatInput('${q.prompt.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-full bg-brand-cream hover:bg-brand-gold/30 border border-brand-border text-xs font-medium text-brand-dark transition cursor-pointer">${q.label}</button>
+      `).join("");
+    }
+
+    function appendChatMsg(sender, html) {
+      const box = document.getElementById("chat-messages");
+      if (!box) return;
+      const div = document.createElement("div");
+      if (sender === "user") {
+        div.className = "flex justify-end";
+        div.innerHTML = `<div class="max-w-[82%] rounded-2xl rounded-br-sm bg-brand-dark text-white px-4 py-2.5 text-sm leading-relaxed">${html}</div>`;
+      } else {
+        div.className = "flex justify-start";
+        div.innerHTML = `<div class="max-w-[90%] rounded-2xl rounded-bl-sm bg-white border border-brand-border text-brand-dark px-4 py-3 text-sm leading-relaxed shadow-sm">${html}</div>`;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function waLinkHtml(msg) {
+      return `<a href="https://wa.me/${OFFICIAL.whatsappRaw}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" class="mt-2.5 block text-center w-full py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs transition">${I18N[currentLang].waBtn}</a>`;
+    }
+
+    function buildMenuChatHtml() {
+      const grouped = {};
+      MENU_ITEMS.forEach(i => {
+        if (!grouped[i.category]) grouped[i.category] = [];
+        grouped[i.category].push(i);
+      });
+      return `<strong>Cardápio Oficial — Patolinos Food:</strong>` +
+        Object.entries(grouped).map(([cat, items]) =>
+          `<div class="mt-2"><strong class="text-brand-goldText">${cat}</strong><br/>` +
+          items.map(i => `• ${i.name} — <strong>${formatBRL(i.price)}</strong>`).join("<br/>") +
+          `</div>`
+        ).join("") +
+        `<a href="#cardapio" onclick="toggleChat(false)" class="inline-block mt-2 text-xs font-semibold underline text-brand-goldText">Ver cardápio completo na página ↓</a>`;
+    }
+
+    function getBotReply(raw) {
+      const msg = normalizeText(raw);
+
+      // Respeito mútuo
+      if (/\b(idiota|burro|lixo|merda|porra|caralho|fdp|puta|stupid|idiot|shit|estupido|mierda)\b/.test(msg)) {
+        return I18N[currentLang].offensive + waLinkHtml("Olá, gostaria de falar com um atendente do Patolinos Food.");
+      }
+
+      // Fora de escopo
+      if (/\b(politica|eleicao|presidente|python|javascript|codigo|programacao|matematica|futebol|clima|weather|coding)\b/.test(msg)) {
+        return I18N[currentLang].outOfScope;
+      }
+
+      // 1. Cardápio (prioridade máxima)
+      if (msg.includes("cardapio") || msg.includes("menu") || msg.includes("prato") || msg.includes("bebida") || msg.includes("sobremesa") || msg.includes("massa") || msg.includes("executivo") || msg.includes("preco")) {
+        return buildMenuChatHtml();
+      }
+
+      // 2. Horários
+      if (msg.includes("horario") || msg.includes("abre") || msg.includes("fecha") || msg.includes("funciona") || msg.includes("aberto") || msg.includes("hour") || msg.includes("open")) {
+        return `<strong>Horários de Funcionamento:</strong><br/>• ${OFFICIAL.hours.seg}<br/>• ${OFFICIAL.hours.terQui}<br/>• ${OFFICIAL.hours.sexSab}<br/>• ${OFFICIAL.hours.dom}<br/><span class="text-xs text-brand-muted">${OFFICIAL.hours.cutoff}</span>`;
+      }
+
+      // 3. Reservas
+      if (msg.includes("reserv") || msg.includes("mesa") || msg.includes("grupo") || msg.includes("evento")) {
+        return `<strong>Reservas de Mesa:</strong><br/>• Grupos de <strong>4 a 12 pessoas</strong>.<br/>• De terça a sexta no jantar e aos domingos (chegada até 12h30).<br/>• Tolerância de atraso: <strong>15 minutos</strong>.<br/>• Acima de 12 pessoas ou eventos: encaminhamos para atendente humano.` + waLinkHtml("Olá! Gostaria de solicitar uma reserva no Patolinos Food.");
+      }
+
+      // 4. Delivery / Retirada
+      if (msg.includes("delivery") || msg.includes("entrega") || msg.includes("retirada") || msg.includes("balcao") || msg.includes("pedido") || msg.includes("taxa") || msg.includes("frete")) {
+        return `<strong>Delivery e Retirada:</strong><br/>• Delivery até <strong>6 km</strong> pelo WhatsApp e aplicativos.<br/>• Taxa: <strong>R$ 6,00</strong> (até 3 km) | <strong>R$ 10,00</strong> (de 3 a 6 km).<br/>• Entrega grátis acima de <strong>R$ 150,00</strong> (até 3 km).<br/>• Tempo médio: 35 a 55 min | Pedido mínimo: R$ 35,00.<br/>• Retirada no balcão: sem taxa (20 a 30 min).` + waLinkHtml("Olá! Gostaria de fazer um pedido no Patolinos Food.");
+      }
+
+      // 5. Pagamentos
+      if (msg.includes("pagamento") || msg.includes("pagar") || msg.includes("pago") || msg.includes("pix") || msg.includes("cartao") || msg.includes("dinheiro") || msg.includes("vale") || msg.includes("alelo") || msg.includes("sodexo") || msg.includes("pluxee") || msg.includes("ticket") || msg.includes("payment")) {
+        return `<strong>Formas de Pagamento:</strong><br/>• <strong>Presencial:</strong> ${OFFICIAL.payments.presencial}<br/>• <strong>Delivery:</strong> ${OFFICIAL.payments.delivery}`;
+      }
+
+      // 6. Promoções
+      if (msg.includes("promoc") || msg.includes("desconto") || msg.includes("gratis") || msg.includes("dobro")) {
+        return `<strong>Promoções Oficiais Atuais:</strong><br/>• <strong>Almoço Executivo em Dobro (Terça e Quarta):</strong> 2 pratos executivos no salão → água ou refrigerante lata por <strong>R$ 4,00 cada</strong>.<br/>• <strong>Entrega Grátis:</strong> pedidos acima de <strong>R$ 150,00</strong> até 3 km.`;
+      }
+
+      // 7. Alergias / Restrições / Acessibilidade
+      if (msg.includes("alergia") || msg.includes("vegano") || msg.includes("vegetariano") || msg.includes("gluten") || msg.includes("lactose") || msg.includes("acessivel") || msg.includes("allerg")) {
+        return `<strong>Restrições e Alergias:</strong><br/>• Opções <strong>vegetarianas</strong> e <strong>veganas</strong> sinalizadas no cardápio.<br/>• A cozinha manipula <strong>glúten, lactose, ovos, frutos do mar e amendoim</strong> (risco de contaminação cruzada).<br/>• Em caso de alergia severa, confirme com a equipe antes do pedido.<br/>• Ambiente familiar, climatizado e acessível (entrada e banheiro adaptados).`;
+      }
+
+      // 8. Endereço / Contato
+      if (msg.includes("endereco") || msg.includes("onde fica") || msg.includes("telefone") || msg.includes("whatsapp") || msg.includes("instagram") || msg.includes("contato") || msg.includes("address")) {
+        return `<strong>Endereço e Contato:</strong><br/>• ${OFFICIAL.address}<br/>• Telefone / WhatsApp: ${OFFICIAL.phone}<br/>• Instagram: ${OFFICIAL.instagram}`;
+      }
+
+      // Saudações
+      if (/^(oi|ola|bom dia|boa tarde|boa noite|hello|hi|hola)\b/.test(msg)) {
+        return I18N[currentLang].welcome;
+      }
+
+      return I18N[currentLang].notFound + waLinkHtml("Olá! Preciso falar com um atendente humano do Patolinos Food.");
+    }
+
+    function handleChatInput(text) {
+      const clean = (text || "").trim();
+      if (!clean) return;
+      appendChatMsg("user", escapeHtml(clean));
+      setTimeout(() => appendChatMsg("bot", getBotReply(clean)), 180);
+    }
+
+    document.getElementById("chat-form")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const val = input.value;
+      input.value = "";
+      handleChatInput(val);
+    });
+
+    // Inicialização
+    updateTodayHours();
+    renderMenuTabs();
+    renderMenuGrid();
+    onCartModeChange();
+  </script>
+</body>
+</html>
